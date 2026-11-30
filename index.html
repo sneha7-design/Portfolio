@@ -1,0 +1,1149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Sneha Mudhiraj, UI/UX Designer based in Hyderabad. Case studies, skills, experience and resume.">
+<style>*,*::before,*::after{box-sizing:border-box}html,body{margin:0}img,svg{max-width:100%}</style>
+<title>Sneha Mudhiraj · UI/UX Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap">
+<style>
+/* Layout: single scrolling page, max 1120px column, sticky glass header, asymmetric hero, filterable 3-col work grid, case studies open in a side sheet */
+:root {
+  --bg: #faf8fe;
+  --g1: #ffffff; --g2: #f5f0fe; --g3: #e2d5fb;
+  --surface: #ffffff;
+  --surface-2: #ebe6f4;
+  --ink: #17131f;
+  --muted: #625b70;
+  --line: #ddd6ea;
+  --glow: rgb(124 77 230 / .16);
+  --glow-2: rgb(190 120 255 / .10);
+  --accent: #6b3fd6;
+  --accent-ink: #ffffff;
+  --accent-soft: #ebe3fc;
+  --good: #1f7a4d;
+  --bad: #c0362c;
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --body: "Instrument Sans", "Helvetica Neue", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgb(20 27 23 / .06), 0 8px 28px rgb(20 27 23 / .08);
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121019; --surface: #1a1723; --surface-2: #241f2f; --ink: #ece8f3; --muted: #a29bb0; --line: #2f2940; --glow: rgb(140 95 255 / .20); --glow-2: rgb(200 120 255 / .10);
+  --g1: #15121c; --g2: #1b1530; --g3: #2c1e52;
+  --accent: #b79cff; --accent-ink: #1c1038; --accent-soft: #2f2650; --good: #5fd39a; --bad: #ff8277;
+  --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 10px 30px rgb(0 0 0 / .35); color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #121019; --surface: #1a1723; --surface-2: #241f2f; --ink: #ece8f3; --muted: #a29bb0; --line: #2f2940; --glow: rgb(140 95 255 / .20); --glow-2: rgb(200 120 255 / .10);
+  --g1: #15121c; --g2: #1b1530; --g3: #2c1e52;
+  --accent: #b79cff; --accent-ink: #1c1038; --accent-soft: #2f2650; --good: #5fd39a; --bad: #ff8277;
+  --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 10px 30px rgb(0 0 0 / .35); color-scheme: dark }
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
+body { background:
+    radial-gradient(55% 45% at 90% 0%, var(--glow), transparent 70%),
+    radial-gradient(45% 40% at 0% 55%, var(--glow-2), transparent 70%),
+    radial-gradient(50% 40% at 100% 100%, var(--glow-2), transparent 70%),
+    linear-gradient(160deg, var(--g1) 0%, var(--g1) 15%, var(--g2) 50%, var(--g3) 100%);
+  background-color: var(--bg);
+  background-attachment: fixed; color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--bg); }
+a { color: inherit; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3, h4 { font-family: var(--display); line-height: 1.08; margin: 0; text-wrap: balance; letter-spacing: -.02em; }
+.eyebrow { font-family: var(--mono); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+section { padding-block: 88px; }
+.sec-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 36px; }
+.sec-head h2 { font-size: clamp(2rem, 4.4vw, 3rem); margin-top: 8px; }
+
+/* header */
+header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid transparent; transition: border-color .2s; }
+header.top.scrolled { border-bottom-color: var(--line); }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--display); font-weight: 700; font-size: 1.05rem; }
+.brand-mark { width: 34px; height: 34px; border-radius: 10px; background: var(--ink); color: var(--bg); display: grid; place-items: center; font-size: .85rem; font-weight: 800; }
+.nav-links { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
+.nav-links a { display: block; padding: 8px 14px; border-radius: 999px; text-decoration: none; color: var(--muted); font-weight: 500; transition: color .15s, background .15s; }
+.nav-links a:hover { color: var(--ink); }
+.nav-links a.active { color: var(--ink); background: var(--surface); box-shadow: var(--shadow); }
+.nav-tools { display: flex; align-items: center; gap: 8px; }
+.icon-btn { width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); display: grid; place-items: center; }
+.icon-btn svg { width: 18px; height: 18px; }
+.menu-btn { display: none; }
+.mobile-menu { display: none; }
+
+/* buttons */
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px; font-weight: 600; text-decoration: none; border: 1px solid var(--line); background: var(--surface); transition: transform .15s, box-shadow .15s, background .15s; }
+.btn:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+.btn svg { width: 16px; height: 16px; }
+
+/* hero */
+.hero { padding-block: 72px 56px; }
+.hero-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 56px; align-items: center; }
+.status { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-size: .85rem; font-weight: 500; }
+.status i { width: 8px; height: 8px; border-radius: 50%; background: var(--good); box-shadow: 0 0 0 4px color-mix(in srgb, var(--good) 22%, transparent); animation: pulse 2.4s infinite; }
+@keyframes pulse { 50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--good) 0%, transparent); } }
+.hero h1 { font-size: clamp(2.6rem, 7vw, 5rem); font-weight: 800; margin-block: 22px 20px; letter-spacing: -.035em; }
+.rotator { color: var(--accent); display: inline-block; white-space: nowrap; }
+.rotator::after { content: ""; display: inline-block; width: .08em; height: .85em; background: currentColor; margin-left: .06em; vertical-align: -.05em; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.hero p.lede { font-size: 1.15rem; color: var(--muted); max-width: 46ch; margin: 0 0 28px; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+.portrait-card { position: relative; aspect-ratio: 4/5; max-width: 100%; border-radius: 28px; overflow: hidden; background:
+  radial-gradient(120% 80% at 80% 10%, var(--accent-soft), transparent 60%),
+  linear-gradient(160deg, var(--surface-2), var(--surface)); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.portrait-card .face { position: absolute; inset: 18% 22% 0; border-radius: 50% 50% 0 0 / 38% 38% 0 0; background: linear-gradient(180deg, color-mix(in srgb, var(--ink) 18%, var(--surface-2)), color-mix(in srgb, var(--ink) 30%, var(--surface-2))); }
+.portrait-card .face::before { content: ""; position: absolute; left: 50%; top: 8%; width: 46%; aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%; background: color-mix(in srgb, var(--ink) 12%, var(--surface)); }
+.portrait-card .photo { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: center 20%; }
+.portrait-card .hint { position: absolute; top: 16px; left: 16px; font-family: var(--mono); font-size: .7rem; color: var(--muted); letter-spacing: .08em; }
+.floating { position: absolute; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; box-shadow: var(--shadow); font-size: .85rem; }
+.floating b { display: block; font-family: var(--display); font-size: 1.3rem; }
+.f1 { left: -18px; bottom: 22%; }
+.f2 { right: 14px; bottom: 18px; display: flex; align-items: center; gap: 8px; }
+.f2 i { width: 10px; height: 10px; border-radius: 3px; background: var(--accent); }
+@keyframes slide { to { transform: translateX(-50%); } }
+
+/* about */
+.social-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--line); }
+.social-bar .social-label { font-family: var(--mono); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-right: 6px; }
+.social-bar a { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); text-decoration: none; font-weight: 500; font-size: .95rem; max-width: 100%; transition: border-color .15s, color .15s, transform .15s; }
+.social-bar a:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+.social-bar svg { width: 17px; height: 17px; flex: none; }
+.about-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 56px; align-items: start; }
+.about-grid h2 { font-size: clamp(1.9rem, 3.6vw, 2.6rem); margin-top: 10px; }
+.about-photo { display: block; width: 100%; max-width: 340px; aspect-ratio: 4/5; object-fit: cover; object-position: center 20%; margin-top: 28px; border-radius: 24px; border: 1px solid var(--line); box-shadow: 0 24px 60px -24px rgb(75 35 184 / .45); }
+.about-copy p { margin: 0 0 16px; max-width: 62ch; color: var(--muted); font-size: 1.05rem; }
+.about-copy p:first-child { color: var(--ink); font-size: 1.2rem; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 28px; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+.stat b { display: block; font-family: var(--display); font-size: 2.2rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.stat span { color: var(--muted); font-size: .9rem; }
+
+/* work */
+.filters { display: flex; flex-wrap: wrap; gap: 6px; padding: 5px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; }
+.filters button { border: 0; background: transparent; padding: 8px 16px; border-radius: 999px; font-weight: 500; color: var(--muted); }
+.filters button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.filters button sup { font-family: var(--mono); font-size: .65rem; margin-left: 3px; opacity: .7; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.card { text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 10px 10px 18px; display: flex; flex-direction: column; gap: 14px; transition: transform .25s, box-shadow .25s, opacity .25s; min-width: 0; }
+.card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.card:hover .cover-art { transform: scale(1.04); }
+.card.hide { display: none; }
+.card.featured { grid-column: span 2; }
+.card.featured .cover { aspect-ratio: 16/8; }
+.cover { position: relative; aspect-ratio: 4/3; max-width: 100%; border-radius: 13px; overflow: hidden; }
+.cover-art { position: absolute; inset: 0; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.cover .pill { position: absolute; top: 12px; left: 12px; z-index: 1; background: rgb(255 255 255 / .9); color: #141b17; font-family: var(--mono); font-size: .68rem; padding: 4px 9px; border-radius: 999px; letter-spacing: .05em; }
+.card-body { padding-inline: 8px; display: grid; gap: 6px; }
+.card-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.card h3 { font-size: 1.3rem; }
+.card .arrow { width: 34px; height: 34px; flex: none; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; transition: background .2s, color .2s, transform .2s; }
+.card:hover .arrow { background: var(--accent); color: var(--accent-ink); border-color: transparent; transform: rotate(-45deg); }
+.card .arrow svg { width: 14px; height: 14px; }
+.card p { margin: 0; color: var(--muted); font-size: .95rem; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tags span { font-family: var(--mono); font-size: .7rem; padding: 3px 8px; border-radius: 6px; background: var(--surface-2); color: var(--muted); }
+.empty { grid-column: 1 / -1; text-align: center; padding: 48px; color: var(--muted); }
+
+/* covers */
+.c1 { background: linear-gradient(135deg, #5a2fc9, #a47dff); }
+.c1 .ui { position: absolute; inset: 14% 12% -10% 12%; background: #fff; border-radius: 12px 12px 0 0; box-shadow: 0 20px 50px rgb(0 0 0 / .25); }
+.c1 .ui::before { content: ""; position: absolute; inset: 14px 14px auto; height: 10px; border-radius: 5px; background: #ebe3fc; box-shadow: 0 22px 0 -2px #f2eff8, 0 40px 0 -2px #f2eff8, 0 70px 0 18px #ebe3fc; }
+.c2 { background: #f2b33d; }
+.c2 .ui { position: absolute; width: 58%; aspect-ratio: 1; border-radius: 50%; background: #141b17; left: 50%; top: 50%; transform: translate(-50%,-50%); box-shadow: 70px -40px 0 -30px #fff7e0; }
+.c2 .ui::after { content: ""; position: absolute; inset: 28%; border-radius: 50%; border: 10px solid #f2b33d; }
+.c3 { background: linear-gradient(180deg, #123b2c, #1f6b4c); }
+.c3 .ui { position: absolute; left: 32%; right: 32%; top: 12%; bottom: -8%; background: #0b1a14; border-radius: 22px; border: 6px solid #2b4a3d; }
+.c3 .ui::before { content: ""; position: absolute; inset: 22px 12px auto; height: 50px; border-radius: 10px; background: #5fd39a; box-shadow: 0 64px 0 -10px #24443a, 0 104px 0 -10px #24443a; }
+.c4 { background: #e4efe6; }
+.c4 .ui { position: absolute; inset: 0; background:
+  radial-gradient(circle at 30% 40%, #1f7a4d 0 14%, transparent 14.5%),
+  radial-gradient(circle at 62% 58%, #ff6b5a 0 18%, transparent 18.5%),
+  radial-gradient(circle at 74% 28%, #141b17 0 7%, transparent 7.5%); }
+.c5 { background: #141b17; }
+.c5 .ui { position: absolute; inset: 18% 10%; font-family: var(--mono); color: #b79cff; font-size: .8rem; line-height: 1.7; white-space: pre; }
+.c6 { background: linear-gradient(120deg, #ff6b5a, #ffb37a); }
+.c6 .ui { position: absolute; inset: 20% 14% 20% 14%; display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; align-items: end; }
+.c6 .ui i { display: block; background: rgb(255 255 255 / .85); border-radius: 6px 6px 0 0; }
+
+/* skills / experience */
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 28px; min-width: 0; }
+.panel h3 { font-size: 1.5rem; margin-bottom: 18px; }
+.tabs { display: flex; gap: 6px; margin-bottom: 20px; flex-wrap: wrap; }
+.tabs button { border: 1px solid var(--line); background: transparent; padding: 6px 14px; border-radius: 999px; font-size: .9rem; color: var(--muted); }
+.tabs button[aria-selected="true"] { background: var(--accent-soft); color: var(--ink); border-color: transparent; }
+.skill-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.skill { display: inline-flex; max-width: 100%; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 12px; background: var(--surface-2); font-weight: 500; animation: pop .3s both; }
+.skill small { font-family: var(--mono); font-size: .68rem; color: var(--muted); }
+@keyframes pop { from { transform: translateY(4px); } }
+.xp { list-style: none; margin: 0; padding: 0; }
+.xp li { border-top: 1px solid var(--line); }
+.xp li:first-child { border-top: 0; }
+.xp button { width: 100%; background: none; border: 0; padding: 16px 0; display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; text-align: left; align-items: center; }
+.xp .role { font-weight: 600; font-size: 1.05rem; }
+.xp .org { color: var(--muted); font-size: .92rem; grid-column: 1; }
+.xp .when { font-family: var(--mono); font-size: .75rem; color: var(--muted); grid-row: 1; grid-column: 2; }
+.xp .plus { grid-column: 2; grid-row: 2; justify-self: end; transition: transform .2s; color: var(--muted); }
+.xp li.open .plus { transform: rotate(45deg); }
+.xp .detail { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s; }
+.xp li.open .detail { grid-template-rows: 1fr; }
+.xp .detail > div { overflow: hidden; }
+.xp .detail ul { margin: 0 0 18px; padding-left: 18px; color: var(--muted); font-size: .95rem; }
+.now { display: inline-block; font-family: var(--mono); font-size: .65rem; background: var(--accent-soft); color: var(--ink); padding: 2px 6px; border-radius: 4px; margin-left: 6px; vertical-align: 2px; }
+
+/* testimonial */
+
+/* contact */
+.contact { background: var(--ink); color: var(--bg); border-radius: 32px; padding: clamp(28px, 5vw, 64px); display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.contact h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
+.contact .sub { color: color-mix(in srgb, var(--bg) 65%, var(--ink)); margin: 16px 0 28px; max-width: 40ch; }
+.email-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 8px 8px 8px 18px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--bg) 25%, var(--ink)); width: fit-content; max-width: 100%; }
+.email-row code { font-family: var(--mono); font-size: .95rem; user-select: all; overflow-wrap: anywhere; }
+.email-row button { border: 0; background: var(--bg); color: var(--ink); padding: 8px 14px; border-radius: 999px; font-weight: 600; font-size: .85rem; }
+.socials { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.socials a { padding: 8px 14px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--bg) 25%, var(--ink)); text-decoration: none; font-size: .9rem; transition: background .15s, color .15s; }
+.socials a:hover { background: var(--bg); color: var(--ink); }
+form.msg { display: grid; gap: 14px; min-width: 0; }
+.field { display: grid; gap: 6px; }
+.field label { font-size: .85rem; font-weight: 500; color: color-mix(in srgb, var(--bg) 70%, var(--ink)); }
+.field input, .field textarea, .field select { width: 100%; font: inherit; color: var(--bg); background: color-mix(in srgb, var(--bg) 7%, var(--ink)); border: 1px solid color-mix(in srgb, var(--bg) 18%, var(--ink)); border-radius: 12px; padding: 12px 14px; transition: border-color .15s; }
+.field textarea { min-height: 120px; resize: vertical; }
+.field input:focus, .field textarea:focus, .field select:focus { outline: none; border-color: var(--accent); }
+.field.err input, .field.err textarea { border-color: var(--bad); }
+.field .msg-err { color: var(--bad); font-size: .8rem; min-height: 1em; }
+.budget { display: flex; flex-wrap: wrap; gap: 8px; }
+.budget label { cursor: pointer; position: relative; }
+.budget input { position: absolute; inset: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.budget span { display: inline-block; padding: 7px 14px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--bg) 22%, var(--ink)); font-size: .85rem; color: var(--bg); }
+.budget input:checked + span { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+.budget input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.send { justify-self: start; border: 0; background: var(--accent); color: var(--accent-ink); }
+.sent { display: grid; place-items: center; text-align: center; gap: 10px; padding: 32px; border-radius: 20px; border: 1px dashed color-mix(in srgb, var(--bg) 25%, var(--ink)); }
+.sent .tick { width: 56px; height: 56px; border-radius: 50%; background: var(--good); color: var(--ink); display: grid; place-items: center; font-size: 1.6rem; }
+
+footer.foot { padding-block: 40px; display: flex; justify-content: flex-end; }
+footer.foot button { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); border: 1px solid var(--line); color: var(--ink); transition: background .2s, color .2s, border-color .2s, transform .2s; }
+footer.foot button:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink, #fff); transform: translateY(-3px); }
+footer.foot button svg { width: 20px; height: 20px; }
+
+/* case study sheet */
+.scrim { position: fixed; inset: 0; z-index: 80; background: rgb(10 14 12 / .5); backdrop-filter: blur(4px); opacity: 0; transition: opacity .25s; }
+.scrim.show { opacity: 1; }
+.sheet { position: fixed; z-index: 90; inset: 0; width: 100%; background: var(--bg); overflow-y: auto; opacity: 0; transform: translateY(28px); transition: transform .4s cubic-bezier(.2,.7,.2,1), opacity .25s; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
+.sheet.show { transform: none; opacity: 1; }
+.sheet-bar { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.sheet-body { max-width: 860px; margin: 0 auto; padding: 40px 28px 72px; display: grid; gap: 28px; }
+.sheet-bar { padding-inline: max(20px, calc((100% - 1120px) / 2)); }
+.sheet .cover { aspect-ratio: 16/9; }
+.sheet h2 { font-size: clamp(2rem, 5vw, 2.8rem); }
+.meta-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.meta-grid div { border-top: 1px solid var(--line); padding-top: 10px; }
+.meta-grid dt { font-family: var(--mono); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.meta-grid dd { margin: 4px 0 0; font-weight: 500; }
+.cs-block h4 { font-family: var(--mono); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; font-weight: 500; }
+.cs-block p { margin: 0; color: var(--muted); max-width: 62ch; }
+.results { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.results div { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
+.results b { display: block; font-family: var(--display); font-size: 1.8rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.results span { font-size: .85rem; color: var(--muted); }
+.c7 { background: linear-gradient(135deg, #4b23b8, #a47dff); }
+.c7 .ui { position: absolute; inset: 12% 16% 12% 10%; display: grid; grid-template-columns: 110px 1fr; grid-template-rows: repeat(3, 30px) auto; column-gap: 14px; row-gap: 10px; align-content: center; }
+.c7 .ui i { grid-column: 2; }
+.c7 .ui .av { grid-column: 1; grid-row: 1 / 4; position: relative; width: 110px; height: 110px; border-radius: 50%; overflow: hidden; background: transparent; border: 8px solid rgb(255 255 255 / .92); box-sizing: border-box; }
+.c7 .ui .av::before { content: ""; position: absolute; left: 50%; top: 14%; width: 38%; aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%; background: transparent; border: 8px solid rgb(255 255 255 / .92); box-sizing: border-box; }
+.c7 .ui .av::after { content: ""; position: absolute; left: 50%; top: 58%; width: 72%; height: 60%; transform: translateX(-50%); border-radius: 50% 50% 0 0; background: transparent; border: 8px solid rgb(255 255 255 / .92); box-sizing: border-box; }
+.c7 .ui i { display: block; height: 30px; width: 62%; border-radius: 16px 16px 16px 4px; background: rgb(255 255 255 / .92); }
+.c7 .ui i:nth-child(2) { justify-self: end; width: 46%; background: #1c1038; border-radius: 16px 16px 4px 16px; }
+.c7 .ui i:nth-child(3) { width: 76%; }
+.c7 .ui i:nth-child(4) { width: auto; justify-self: end; height: auto; padding: 10px 24px; border-radius: 999px; background: #f2b33d; color: #1c1038; font: 600 clamp(.95rem, 2.6vw, 1.3rem) var(--body); font-style: normal; margin-top: 4px; white-space: nowrap; }
+
+/* long-form case study */
+.c8 { background: linear-gradient(135deg, #1c1038, #4b23b8); }
+.c8 .ui { position: absolute; inset: 16% 18%; background: rgb(255 255 255 / .95); border-radius: 16px; padding: 18px; display: grid; gap: 10px; align-content: center; justify-items: center; }
+.c8 .ui .done { width: 44px; height: 44px; border-radius: 50%; background: #2fbf71; color: #fff; display: grid; place-items: center; font-size: 1.3rem; font-weight: 700; }
+.c8 .ui i { display: block; height: 10px; width: 70%; border-radius: 5px; background: #ebe3fc; }
+.c8 .ui i + i { width: 50%; }
+.c8 .ui b { font: 600 .85rem var(--body); color: #1c1038; background: #f2b33d; padding: 6px 12px; border-radius: 999px; white-space: nowrap; }
+.cv-modal { position: fixed; inset: 0; z-index: 80; background: rgb(10 6 24 / .62); backdrop-filter: blur(4px); display: grid; place-items: center; padding: 20px; opacity: 0; transition: opacity .25s; }
+.cv-modal.show { opacity: 1; }
+.cv-modal[hidden] { display: none; }
+.cv-panel { width: min(820px, 100%); max-height: calc(100vh - 40px); display: grid; grid-template-rows: auto 1fr; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; box-shadow: 0 30px 80px -20px rgb(0 0 0 / .6); transform: translateY(12px); transition: transform .25s; }
+.cv-modal.show .cv-panel { transform: none; }
+.cv-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px 12px 20px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.cv-bar b { font-family: var(--display); }
+.cv-actions { display: flex; gap: 8px; align-items: center; }
+.cv-close { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--ink); font-size: 1rem; }
+.cv-close:hover { border-color: var(--accent); color: var(--accent); }
+.cv-scroll { overflow: auto; padding: 18px; background: color-mix(in srgb, var(--surface) 70%, #000 30%); }
+.cv-page { position: relative; }
+.cv-link { position: absolute; border-radius: 3px; }
+.cv-link:hover, .cv-link:focus-visible { background: rgb(26 79 214 / .14); outline: 2px solid rgb(26 79 214 / .55); }
+.cv-scroll img { display: block; width: 100%; height: auto; border-radius: 6px; box-shadow: 0 10px 30px rgb(0 0 0 / .35); background: #fff; }
+.mt { background: linear-gradient(135deg, #3b1b9e, #8b5cf6 70%, #b79cff); }
+.ix { background: linear-gradient(135deg, #10162f, #2a1a6b 60%, #4b23b8); }
+.mt, .ix { container-type: size; --u: min(1cqw, 1.333cqh); }
+.tn { position: absolute; inset: 0; display: grid; grid-template-rows: auto 1fr; gap: calc(3.5 * var(--u)); padding: calc(11 * var(--u)) calc(6 * var(--u)) calc(6 * var(--u)); font-family: var(--body); }
+.tn-label { justify-self: center; font: 700 calc(4.4 * var(--u))/1.1 var(--display); color: #fff; letter-spacing: -.01em; white-space: nowrap; }
+.tn-label em { font-style: normal; color: #f2b33d; padding: 0 .2em; }
+.tn-row { width: 100%; max-width: calc(92 * var(--u)); justify-self: center; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: calc(3 * var(--u)); min-height: 0; }
+.tn-arrow { font: 700 calc(6 * var(--u))/1 var(--body); color: #f2b33d; }
+.tn-card { position: relative; background: #fff; color: #1c1038; border-radius: calc(3 * var(--u)); padding: calc(4.2 * var(--u)) calc(3 * var(--u)) calc(3 * var(--u)); display: grid; gap: calc(1.3 * var(--u)); align-content: start; box-shadow: 0 calc(2 * var(--u)) calc(5 * var(--u)) rgb(0 0 0 / .28); font-size: calc(2.3 * var(--u)); line-height: 1.2; height: 100%; max-height: 100%; overflow: hidden; }
+.tn-card b { font-size: calc(2.5 * var(--u)); }
+.tn-tag { position: absolute; top: calc(1.3 * var(--u)); left: calc(3 * var(--u)); font: 700 calc(1.7 * var(--u))/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.tn-tag.bad { color: #d6343f; } .tn-tag.good { color: #1f9d5b; }
+.tn-before > i { display: block; height: calc(1.9 * var(--u)); border: calc(.3 * var(--u)) solid #e6dff5; border-radius: calc(.9 * var(--u)); }
+.tn-count { justify-self: start; margin-top: calc(.4 * var(--u)); font-weight: 700; font-size: calc(2 * var(--u)); color: #d6343f; background: #fdeaea; padding: calc(.5 * var(--u)) calc(1.4 * var(--u)); border-radius: calc(9 * var(--u)); }
+.tn-bot { justify-self: start; background: #efe9fc; padding: calc(1 * var(--u)) calc(1.6 * var(--u)); border-radius: calc(1.6 * var(--u)) calc(1.6 * var(--u)) calc(1.6 * var(--u)) calc(.4 * var(--u)); max-width: 95%; }
+.tn-chips { display: flex; gap: calc(1 * var(--u)); flex-wrap: wrap; }
+.tn-chips u { text-decoration: none; border: calc(.3 * var(--u)) solid #d9cff3; border-radius: calc(9 * var(--u)); padding: calc(.6 * var(--u)) calc(1.6 * var(--u)); font-weight: 600; }
+.tn-chips u.on { background: #6b3fd6; border-color: #6b3fd6; color: #fff; }
+.tn-cta { justify-self: start; margin-top: calc(.6 * var(--u)); background: #f2b33d; font-weight: 700; padding: calc(1 * var(--u)) calc(2.2 * var(--u)); border-radius: calc(9 * var(--u)); }
+.tn-btn { justify-self: start; background: #6b3fd6; color: #fff; font-weight: 700; padding: calc(1 * var(--u)) calc(2.2 * var(--u)); border-radius: calc(9 * var(--u)); outline: calc(.35 * var(--u)) dashed #d6343f; outline-offset: calc(.6 * var(--u)); }
+.tn-q { position: absolute; right: calc(2.6 * var(--u)); bottom: calc(2.4 * var(--u)); width: calc(8 * var(--u)); height: calc(8 * var(--u)); border-radius: 50%; background: #fdeaea; color: #d6343f; display: grid; place-items: center; font: 800 calc(5 * var(--u))/1 var(--display); }
+.tn-ok { justify-self: start; background: #e3f7ec; color: #17784a; font-weight: 700; padding: calc(1 * var(--u)) calc(1.8 * var(--u)); border-radius: calc(9 * var(--u)); }
+.tn-steps { list-style: none; margin: calc(.4 * var(--u)) 0 0; padding: 0; display: grid; gap: calc(1.6 * var(--u)); }
+.tn-steps li { position: relative; padding-left: calc(3.6 * var(--u)); color: #8a84a3; }
+.tn-steps li::before { content: ""; position: absolute; left: 0; top: .15em; width: calc(2 * var(--u)); height: calc(2 * var(--u)); border-radius: 50%; border: calc(.35 * var(--u)) solid #cfc6e6; box-sizing: border-box; background: #fff; }
+.tn-steps li.d, .tn-steps li.n { color: #1c1038; font-weight: 600; }
+.tn-steps li.d::before { background: #6b3fd6; border-color: #6b3fd6; }
+.tn-steps li.n::before { border-color: #6b3fd6; box-shadow: inset 0 0 0 calc(.45 * var(--u)) #fff, inset 0 0 0 calc(2 * var(--u)) #6b3fd6; }
+.card:not(.featured) .tn { padding: calc(13 * var(--u)) calc(5 * var(--u)) calc(5 * var(--u)); gap: calc(4 * var(--u)); }
+.card:not(.featured) .tn-label { font-size: calc(6 * var(--u)); }
+.card:not(.featured) .tn-card { font-size: calc(3.2 * var(--u)); padding: calc(6 * var(--u)) calc(3.4 * var(--u)) calc(3.4 * var(--u)); gap: calc(2 * var(--u)); border-radius: calc(4 * var(--u)); }
+.card:not(.featured) .tn-tag { font-size: calc(2.6 * var(--u)); top: calc(2 * var(--u)); left: calc(3.4 * var(--u)); }
+.card:not(.featured) .tn-q { width: calc(10 * var(--u)); height: calc(10 * var(--u)); font-size: calc(6.5 * var(--u)); }
+.card:not(.featured) .tn-steps li { padding-left: calc(5 * var(--u)); }
+.card:not(.featured) .tn-steps li::before { width: calc(3 * var(--u)); height: calc(3 * var(--u)); }
+.card:not(.featured) .tn-arrow { font-size: calc(7 * var(--u)); }
+.story { display: grid; gap: 36px; }
+.cs-fig { margin: 8px 0; display: grid; gap: 8px; }
+.cs-fig img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); background: #fff; }
+.cs-fig figcaption { font-size: .82rem; color: var(--muted); font-family: var(--mono); }
+.cs-video { display: grid; grid-template-columns: auto 1fr; gap: 22px; align-items: center; padding: 18px; border-radius: 20px; border: 1px solid var(--line); background: var(--surface); text-decoration: none; color: var(--ink); transition: border-color .2s, transform .2s; }
+.cs-video:hover { border-color: var(--accent); transform: translateY(-2px); }
+.cs-video-phone { width: 120px; aspect-ratio: 9/16; border-radius: 18px; background: linear-gradient(160deg, #4b23b8, #a47dff); display: grid; place-items: center; box-shadow: 0 14px 30px -16px rgb(75 35 184 / .7); }
+.cs-video-play { width: 52px; height: 52px; border-radius: 50%; background: #fff; color: #ff0033; display: grid; place-items: center; }
+.cs-video-play svg { width: 26px; height: 26px; margin-left: 3px; }
+.cs-video:hover .cs-video-play { transform: scale(1.08); }
+.cs-video-text { display: grid; gap: 6px; }
+.cs-video-text small { font-family: var(--mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.cs-video-text b { font-family: var(--display); font-size: 1.3rem; }
+.cs-video-text span { color: var(--muted); }
+
+.ix .ix-two { display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px; align-items: center; }
+.ix .ix-copy { display: grid; gap: 12px; align-content: start; }
+.ix h5 { margin: 0; font-family: var(--display); font-size: 1.1rem; color: var(--ink); }
+.ix h6 { margin: 8px 0 0; font-size: .95rem; color: var(--ink); }
+.ix-card { border-radius: 18px; padding: 18px 20px; display: grid; gap: 10px; align-content: start; --tint: var(--accent); background: color-mix(in srgb, var(--tint) 14%, var(--surface)); border: 1px solid color-mix(in srgb, var(--tint) 30%, transparent); }
+.ix-card p { font-size: .95rem; }
+.ix-good { --tint: #2fbf71; } .ix-bad { --tint: #ff5a5a; } .ix-info { --tint: #3b9cf0; } .ix-amber { --tint: #f2a93d; } .ix-violet { --tint: #8b5cf6; }
+.ix-grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.ix-grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.ix-grid4 .ix-card { text-align: center; justify-items: center; }
+.ix-ic { font-style: normal; font-size: 1.9rem; line-height: 1; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); }
+.ix ul.ix-list { list-style: none; padding: 0; gap: 8px; }
+.ix-list li { display: flex; gap: 10px; align-items: flex-start; color: var(--ink); }
+.ix-list svg { width: 18px; height: 18px; flex: none; margin-top: 3px; stroke-width: 3; }
+.ix-good .ix-list svg, .ix-sol .ix-list svg { color: #2fbf71; }
+.ix-bad .ix-list svg { color: #ff5a5a; }
+.ix-tight li { font-size: .95rem; color: var(--muted); }
+.ix-impact { display: flex; flex-wrap: wrap; gap: 8px; }
+.ix-impact span { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; font-size: .92rem; color: var(--ink); }
+.ix-thoughts { display: grid; grid-template-columns: 1fr auto 1fr; grid-template-rows: repeat(3, auto); gap: 14px 18px; align-items: center; padding: 22px; border-radius: 22px; background: var(--accent-soft); }
+.ix-thoughts > span { background: var(--surface); color: var(--ink); border-radius: 22px; padding: 12px 16px; font-size: .95rem; box-shadow: 0 6px 18px -10px rgb(28 16 56 / .35); position: relative; }
+.ix-thoughts > span:nth-child(-n+3) { grid-column: 1; border-bottom-right-radius: 6px; }
+.ix-thoughts > span:nth-child(n+5) { grid-column: 3; border-bottom-left-radius: 6px; }
+.ix-thoughts .ix-face { grid-column: 2 !important; grid-row: 1 / 4; font-size: 3.4rem; width: 110px; height: 110px; border-radius: 50% !important; display: grid; place-items: center; padding: 0 !important; }
+.ix-thoughts > span:nth-child(1), .ix-thoughts > span:nth-child(5) { grid-row: 1; }
+.ix-thoughts > span:nth-child(2), .ix-thoughts > span:nth-child(6) { grid-row: 2; }
+.ix-thoughts > span:nth-child(3), .ix-thoughts > span:nth-child(7) { grid-row: 3; }
+.ix-mock { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 20px; display: grid; gap: 12px; box-shadow: 0 18px 40px -24px rgb(28 16 56 / .45); }
+.ix-mock-title { font-family: var(--display); font-size: 1.05rem; color: var(--ink); }
+.ix-chat-head { display: flex; gap: 8px; align-items: center; font-size: .9rem; color: var(--ink); }
+.ix-dot { width: 26px; height: 26px; border-radius: 50%; background: var(--accent-soft); }
+.ix-bubble { background: var(--accent-soft); color: var(--ink); border-radius: 14px 14px 14px 4px; padding: 10px 14px; font-size: .92rem; }
+.ix-fakebtn { justify-self: start; background: var(--accent); color: var(--accent-ink, #fff); padding: 8px 18px; border-radius: 999px; font-weight: 600; font-size: .9rem; outline: 2px dashed #ff5a5a; outline-offset: 4px; }
+.ix-mock figcaption { font-size: .8rem; color: #ff5a5a; font-family: var(--mono); }
+.ix-sol { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center; padding: 22px; border-radius: 22px; border: 1px solid var(--line); background: color-mix(in srgb, var(--surface) 60%, transparent); }
+.ix-sol + .ix-sol { margin-top: 6px; }
+.ix-num { justify-self: start; font-family: var(--mono); font-size: .8rem; font-weight: 600; color: var(--accent); background: var(--accent-soft); border-radius: 8px; padding: 3px 9px; }
+.ix-confirm { justify-items: center; text-align: center; }
+.ix-confirm b { font-family: var(--display); font-size: 1.1rem; color: var(--ink); }
+.ix-confirm span:not(.ix-check) { color: var(--muted); font-size: .92rem; }
+.ix-confirm small { color: var(--muted); font-size: .8rem; }
+.ix-check { width: 46px; height: 46px; border-radius: 50%; background: #2fbf71; color: #fff; display: grid; place-items: center; }
+.ix-check svg { width: 24px; height: 24px; stroke-width: 3; }
+.ix ol.ix-timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.ix-timeline li { position: relative; padding: 0 0 18px 34px; display: grid; gap: 2px; }
+.ix-timeline li:last-child { padding-bottom: 0; }
+.ix-timeline li::before { content: ""; position: absolute; left: 0; top: 2px; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--line); background: var(--surface); box-sizing: border-box; }
+.ix-timeline li::after { content: ""; position: absolute; left: 8px; top: 22px; bottom: 2px; width: 2px; background: var(--line); }
+.ix-timeline li:last-child::after { display: none; }
+.ix-timeline li.ix-done::before { background: var(--accent); border-color: var(--accent); }
+.ix-timeline li.ix-done::after { background: var(--accent); }
+.ix-timeline li.ix-now::before { border-color: var(--accent); box-shadow: inset 0 0 0 3px var(--surface), inset 0 0 0 9px var(--accent); }
+.ix-timeline b { color: var(--ink); font-size: .95rem; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.ix-timeline em { font-style: normal; font-size: .72rem; font-weight: 600; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 2px 9px; }
+.ix-timeline span { color: var(--muted); font-size: .85rem; }
+.ix ul.ix-next { padding-left: 18px; gap: 6px; font-size: .92rem; }
+.ix-note { background: var(--accent-soft); color: var(--ink); border-radius: 10px; padding: 9px 12px; font-size: .88rem; }
+.ix-quote { margin: 0; padding: 24px 26px 24px 58px; border-radius: 20px; background: var(--accent-soft); color: var(--ink); font-family: var(--display); font-size: clamp(1.1rem, 2.4vw, 1.35rem); line-height: 1.45; position: relative; }
+.ix-quote::before { content: "“"; position: absolute; left: 18px; top: 6px; font-size: 3.6rem; color: var(--accent); font-family: Georgia, serif; }
+.ix-quote em { font-style: normal; color: var(--accent); font-weight: 600; }
+@media (max-width: 760px) {
+  .ix .ix-two, .ix-sol, .ix-grid2 { grid-template-columns: 1fr; }
+  .ix-grid4 { grid-template-columns: repeat(2, 1fr); }
+  .ix-thoughts { grid-template-columns: 1fr; }
+  .ix-thoughts > span { grid-column: 1 !important; grid-row: auto !important; }
+  .ix-thoughts .ix-face { grid-column: 1 !important; grid-row: auto !important; justify-self: center; order: -1; width: 84px; height: 84px; font-size: 2.6rem; }
+}
+
+.story .st { display: grid; gap: 12px; }
+.story .kicker { font-family: "Fraunces", Georgia, "Times New Roman", serif; font-size: clamp(1.6rem, 3.4vw, 2.1rem); font-weight: 600; letter-spacing: -.01em; line-height: 1.15; color: var(--ink); margin: 0 0 4px; }
+.story .kicker::after { content: ""; display: block; width: 72px; height: 3px; border-radius: 2px; background: var(--accent); margin-top: 12px; }
+.sheet #csTitle { font-family: "Fraunces", Georgia, "Times New Roman", serif; font-weight: 600; letter-spacing: -.015em; line-height: 1.08; }
+.story h3 { font-size: 1.25rem; margin-top: 6px; }
+.story p { margin: 0; color: var(--muted); max-width: 62ch; }
+.story p b { color: var(--ink); }
+.story ul { margin: 0; padding-left: 20px; color: var(--muted); display: grid; gap: 6px; }
+.story .callout { background: var(--accent-soft); color: var(--ink); border-radius: 14px; padding: 14px 18px; font-family: var(--display); font-weight: 600; font-size: 1.15rem; max-width: none; }
+.flow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-family: var(--mono); font-size: .78rem; }
+.flow span { padding: 4px 10px; border-radius: 999px; background: var(--surface-2); color: var(--ink); }
+.flow i { font-style: normal; color: var(--muted); }
+.gaps, .decisions, .lessons { display: grid; gap: 12px; }
+.gap, .lessons > div { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; display: grid; gap: 6px; color: var(--muted); }
+.gap b, .lessons b { color: var(--ink); display: block; }
+.decision { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 20px; display: grid; gap: 10px; }
+.decision .num { font-family: var(--mono); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+.decision h3 { margin: 0; }
+.decision dl { margin: 0; display: grid; gap: 12px; }
+.decision dt { font-weight: 600; font-size: .85rem; color: var(--ink); }
+.decision dd { margin: 2px 0 0; color: var(--muted); }
+.decision dd ul { margin: 8px 0; }
+.sheet-nav { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); padding-top: 20px; }
+
+.toast { position: fixed; z-index: 100; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 20px); background: var(--ink); color: var(--bg); padding: 10px 18px; border-radius: 999px; font-size: .9rem; opacity: 0; transition: opacity .2s, transform .2s; pointer-events: none; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+.reveal { transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+.reveal.pre { transform: translateY(18px); }
+
+@media (max-width: 900px) {
+  .hero-grid, .about-grid, .split, .contact { grid-template-columns: 1fr; gap: 36px; }
+  .portrait-card { max-width: 380px; }
+  .grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 720px) {
+  .nav-links { display: none; }
+  .menu-btn { display: grid; }
+  .mobile-menu { display: grid; gap: 4px; padding-block: 0 16px; }
+  .mobile-menu[hidden] { display: none !important; }
+  .mobile-menu a { padding: 12px 4px; text-decoration: none; font-family: var(--display); font-size: 1.4rem; font-weight: 600; border-bottom: 1px solid var(--line); }
+  .grid { grid-template-columns: 1fr; }
+  .card.featured { grid-column: auto; }
+  .card.featured .cover { aspect-ratio: 4/3; }
+  .stats, .meta-grid, .results { grid-template-columns: 1fr 1fr 1fr; }
+  section { padding-block: 64px; }
+  .f1 { left: 10px; }
+  .sheet-body { padding: 20px 18px 40px; }
+}
+@media (max-width: 440px) {
+  .meta-grid, .results { grid-template-columns: 1fr; }
+  .stat b { font-size: 1.7rem; }
+}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <div class="nav">
+      <a class="brand" href="#home"><span class="brand-mark">SM</span>Sneha Mudhiraj</a>
+      <ul class="nav-links">
+        <li><a href="#work" data-link="work">Work</a></li>
+        <li><a href="#about" data-link="about">About</a></li>
+        <li><a href="#experience" data-link="experience">Experience</a></li>
+        <li><a href="#contact" data-link="contact">Contact</a></li>
+      </ul>
+      <div class="nav-tools">
+        <button class="icon-btn" id="themeBtn" aria-label="Switch colour theme" title="Switch theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-menu" id="mobileMenu" hidden>
+      <a href="#work">Work</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <div class="hero" id="home">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <span class="status"><i></i>Open to new projects</span>
+          <h1>I design<br><span class="rotator" id="rotator">products</span><br>people enjoy using.</h1>
+          <p class="lede">Product designer and front-end developer. I turn messy problems into clear interfaces, then ship them in code.</p>
+          <div class="hero-cta">
+            <a class="btn primary" href="#work">See my work
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+            <a class="btn" id="cvBtn" href="Sneha%20Mudhiraj%20-%20UI_UX%20Designer.pdf" download="Sneha Mudhiraj - UI_UX Designer.pdf" type="application/pdf" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg>Resume (PDF)</a>
+          </div>
+        </div>
+        <div class="portrait-card" aria-label="Portrait">
+          <img class="photo" src="profile.jpg" alt="Portrait of Sneha Mudhiraj">
+          <div class="floating f2"><i></i>Based in Hyderabad</div>
+        </div>
+      </div>
+    </div>
+    <div class="wrap social-bar">
+      <span class="social-label">Find me on</span>
+      <a href="https://www.linkedin.com/in/snehamudiraj" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75V21h-4z"/></svg>LinkedIn</a>
+      <a href="https://medium.com/@r.sneha.m.gm" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse fill="currentColor" cx="7" cy="12" rx="6" ry="6.2"/><ellipse fill="currentColor" cx="17.2" cy="12" rx="3" ry="5.8"/><ellipse fill="currentColor" cx="22" cy="12" rx="1.1" ry="5.2"/></svg>Medium</a>
+      <a href="mailto:snehamudiraj02@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></g></svg>snehamudiraj02@gmail.com</a>
+    </div>
+  </div>
+
+  <!-- WORK -->
+  <section id="work">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><div class="eyebrow">My work · 2026</div><h2>Things I've made</h2></div>
+        <div class="filters" role="group" aria-label="Filter projects" id="filters"></div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap about-grid">
+      <div class="reveal">
+        <div class="eyebrow">About</div>
+        <h2>I turn user problems into clear, intuitive interfaces.</h2>
+        <img class="about-photo" src="profile.jpg" alt="Sneha Mudhiraj" loading="lazy">
+      </div>
+      <div class="about-copy reveal">
+        <p>I'm Sneha, a UI/UX designer from Hyderabad. I'm hands-on with visual design, wireframing and rapid prototyping, and I use AI tools like Claude, ChatGPT and Gemini to design and iterate faster.</p>
+        <p>I like to start with why something isn't working. On My Tutor, that meant finding out users didn't trust the booking flow, then replacing an 8-field sign-up form with a simple conversation. At OhhIdeaX, it meant iterating 3–4 times on each screen until people could find what they needed faster.</p>
+        <p>I recently finished my B.Com in Computer Applications and took part in UX workshops on product thinking and design systems. Outside design, I've won a bronze medal at a national-level Taekwondo tournament.</p>
+        <div class="stats">
+          <div class="stat"><b data-count="3">0</b><span>projects in my first internship month</span></div>
+          <div class="stat"><b data-count="2">0</b><span>in-depth case studies</span></div>
+          <div class="stat"><b data-count="1">0</b><span>design internship</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS + EXPERIENCE -->
+  <section id="experience">
+    <div class="wrap">
+      <div class="sec-head reveal"><div><div class="eyebrow">Toolkit &amp; path</div><h2>What I bring</h2></div></div>
+      <div class="split">
+        <div class="panel reveal">
+          <h3>Skills</h3>
+          <div class="tabs" role="tablist" id="skillTabs"></div>
+          <div class="skill-list" id="skillList" role="tabpanel"></div>
+        </div>
+        <div class="panel reveal">
+          <h3>Experience</h3>
+          <ul class="xp" id="xp"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact reveal">
+        <div>
+          <div class="eyebrow" style="color:inherit;opacity:.6">Contact</div>
+          <h2 style="margin-top:10px">Got a project in mind?</h2>
+          <p class="sub">Tell me a little about it. I usually reply within two working days.</p>
+          <div class="email-row"><code id="email">snehamudiraj02@gmail.com</code><button id="copyBtn">Copy</button></div>
+        </div>
+        <div id="formWrap">
+          <form class="msg" id="msgForm" novalidate>
+            <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name"><span class="msg-err"></span></div>
+            <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email"><span class="msg-err"></span></div>
+            <div class="field"><label>Budget</label>
+              <div class="budget">
+                <label><input type="radio" name="budget" id="b1" value="<5k"><span>Under $5k</span></label>
+                <label><input type="radio" name="budget" id="b2" value="5-15k" checked><span>$5k–15k</span></label>
+                <label><input type="radio" name="budget" id="b3" value="15k+"><span>$15k+</span></label>
+              </div>
+            </div>
+            <div class="field"><label for="f-msg">About the project</label><textarea id="f-msg" name="message" placeholder="What are you building, and when do you need it?"></textarea><span class="msg-err"></span></div>
+            <button class="btn send" type="submit">Send message →</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="wrap">
+  <footer class="foot">
+    <button id="toTop" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+  </footer>
+</div>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="csTitle" hidden>
+  <div class="sheet-bar">
+    <span class="eyebrow" id="csCount">Case study</span>
+    <button class="icon-btn" id="closeSheet" aria-label="Close case study">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="sheet-body" id="sheetBody"></div>
+</aside>
+
+<div class="cv-modal" id="cvModal" role="dialog" aria-modal="true" aria-labelledby="cvTitle" hidden>
+  <div class="cv-panel">
+    <div class="cv-bar">
+      <b id="cvTitle">Resume · Sneha Mudhiraj</b>
+      <div class="cv-actions">
+        <button class="btn primary" id="cvDownload" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download PDF</button>
+        <button class="cv-close" id="cvClose" type="button" aria-label="Close resume">✕</button>
+      </div>
+    </div>
+    <div class="cv-scroll"><div class="cv-page"><img src="img/resume-preview.jpg" alt="Resume of Sneha Mudhiraj, UI/UX Designer: summary, skills, UI/UX Design Intern at OhhIdeaX LLP, My Tutor and Internshala case studies, education and achievements." loading="lazy"><a class="cv-link" href="mailto:snehamudiraj02@gmail.com" aria-label="Email snehamudiraj02@gmail.com" title="Email snehamudiraj02@gmail.com" style="left:53.301%;top:10.251%;width:22.734%;height:2.036%"></a><a class="cv-link" href="https://www.linkedin.com/in/snehamudiraj" target="_blank" rel="noopener" aria-label="LinkedIn profile" title="LinkedIn profile" style="left:28.215%;top:11.943%;width:23.112%;height:2.036%"></a><a class="cv-link" href="https://own.page/snehamudhiraj" target="_blank" rel="noopener" aria-label="Portfolio on own.page" title="Portfolio on own.page" style="left:59.352%;top:11.943%;width:20.087%;height:2.036%"></a><a class="cv-link" href="https://medium.com/@r.sneha.m.gm/what-happened-when-i-replaced-an-8-field-form-with-a-conversation-ccf1108d7d75" target="_blank" rel="noopener" aria-label="My Tutor case study on Medium" title="My Tutor case study on Medium" style="left:48.385%;top:53.545%;width:9.498%;height:2.036%"></a><a class="cv-link" href="https://www.figma.com/deck/YNMcX3ZiUnwQlvGip9V2sP/Reducing-User-Uncertainty-After-AI-Interview-Submission" target="_blank" rel="noopener" aria-label="Internshala case study on Figma" title="Internshala case study on Figma" style="left:61.369%;top:61.384%;width:9.498%;height:2.036%"></a></div></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---------- sample content (replace with your own) ----------
+  const projects = [
+    { id: 'mytutor', title: 'My Tutor', cat: 'EdTech', year: '2026', cover: 'mt', featured: true,
+      csTitle: 'What Happened When I Replaced an 8-Field Form with a Conversation',
+      blurb: 'A redesign of “My Tutor” app that reduced friction by rethinking when and how users share information.',
+      tags: ['UX Research', 'Interaction Design', 'Product Thinking'],
+      meta: [['Role', 'UX Designer, UX Researcher, Interaction Designer'], ['Duration', '1 June — 25 June 2026'], ['Users', 'Parents & Students']],
+      link: 'https://medium.com/@r.sneha.m.gm/what-happened-when-i-replaced-an-8-field-form-with-a-conversation-ccf1108d7d75',
+      story: `
+      <div class="story">
+        <div class="st">
+          <h4 class="kicker">Overview</h4>
+          <p><b>March 2025:</b> I designed My Tutor for a design challenge using a familiar flow —</p>
+          <div class="flow"><span>Sign up</span><i>→</i><span>Fill form</span><i>→</i><span>Browse tutors</span><i>→</i><span>Book</span></div>
+          <p>It looked polished, passed the review, and felt complete.</p>
+          <p><b>A year later:</b> I revisited the project and realized I had designed for the system, not the user. I asked people to fill out a long form before giving them a reason to trust the platform or explore tutors.</p>
+          <p><b>This redesign:</b> Instead of collecting everything upfront, I focused on reducing effort, building trust earlier, and matching the experience to how parents and students actually choose a tutor.</p>
+          <p class="callout">It wasn’t just a UI change.</p>
+          <p>It changed how users shared information, how they explored tutors, and when they felt ready to make a decision.</p>
+          <p>This case study documents the thinking behind that redesign — from questioning my original assumptions to building a booking experience that asks for information only when users are ready to give it.</p>
+        </div>
+
+        <div class="st">
+          <h4 class="kicker">Problem Statement</h4>
+          <p>Initially, I assumed the main problem was discovery — users had to complete a long booking form before finding suitable tutors. However, as I reviewed my initial design, I realized the bigger issue was trust. The experience asked users to move forward without enough confidence in the platform, tutors, or what would happen next, creating uncertainty in the booking journey.</p>
+          <h3>My Focus</h3>
+          <ul>
+            <li>Building trust before asking users to commit.</li>
+            <li>Collecting information gradually instead of all at once.</li>
+            <li>Helping parents and students make confident decisions with less effort.</li>
+          </ul>
+        </div>
+
+        <div class="st">
+          <h4 class="kicker">What I Missed in My Initial Approach</h4>
+          <p>When I first designed the experience, I thought the biggest challenge was helping users find the right tutor. Looking back, I realized that wasn’t the real problem.</p>
+          <p class="callout">The real challenge was trust.</p>
+          <p>People weren’t struggling to discover tutors — they were struggling to feel confident enough to book one. I was focused on improving discovery, when I should have been designing an experience that built trust first.</p>
+          <p>My first approach followed a standard booking flow:</p>
+          <figure class="cs-fig"><img src="img/mytutor-old-flow.png" alt="The original My Tutor flow: 10 screens from sign up and create account, through browsing and filtering tutors, to schedule, booking summary, payment and booking successful" loading="lazy"><figcaption>My original 10-step booking flow</figcaption></figure>
+          <h3>What I got wrong</h3>
+          <ul>
+            <li>I was thinking more about what the system needed than how the experience felt for the user.</li>
+            <li>I expected people to commit before they had any real trust in the process.</li>
+            <li>I cared too much about collecting information and not enough about helping users feel confident.</li>
+            <li>I asked users to book a tutor without first giving them a chance to try a class or see how it worked.</li>
+          </ul>
+        </div>
+
+        <div class="st">
+          <h4 class="kicker">Two Major Gaps I Discovered</h4>
+          <div class="gaps">
+            <div class="gap"><b>1. The form asked too many details, at the very start of the journey.</b>
+              <p>My initial design asked users to complete a long form before they had even explored the platform or seen a tutor. This created unnecessary effort too early in the journey. In the redesign, I replaced the form with a conversational flow that gathers information gradually, making the experience feel more natural and less overwhelming.</p></div>
+            <div class="gap"><b>2. Users were directly said to book a tutor without any trial class.</b>
+              <p>The initial design took users directly to booking a tutor, asking them to commit before building trust. There was no way to experience a tutor first — no demo, trial, or preview. In the redesign, I introduced demo session booking, giving parents a chance to evaluate the tutor before making a decision.</p></div>
+          </div>
+        </div>
+
+        <div class="st">
+          <h4 class="kicker">Decision Stories</h4>
+          <div class="decisions">
+            <article class="decision">
+              <span class="num">Decision Story #1</span>
+              <h3>Why I Replaced Long Forms with Conversations</h3>
+              <figure class="cs-fig"><img src="img/mytutor-ds-1.jpg" alt="The problem: a long Create Profile form. The solution: an AI-powered conversational onboarding flow that asks one question at a time" loading="lazy"></figure>
+              <dl>
+                <div><dt>Challenge</dt><dd>A traditional form collects subjects, grade, budget, goals, learning mode and more. Asking too many questions on one single screen can overwhelm users. User must process many questions simultaneously which increases cognitive load.</dd></div>
+                <div><dt>Insight</dt><dd>Conversations break complex tasks into smaller decisions. Instead of asking everything at once, information can be gathered gradually.</dd></div>
+                <div><dt>Decision</dt><dd>I introduced an AI Assistant which understands user requirements through natural conversations and also recommends the best tutors available.</dd></div>
+              </dl>
+            </article>
+            <article class="decision">
+              <span class="num">Decision Story #2</span>
+              <h3>Why I Added a Demo Session Before Booking a Tutor</h3>
+              <figure class="cs-fig"><img src="img/mytutor-ds-2.jpg" alt="Tutor profile with a demo video and a Book FREE Demo button: a demo video alone isn’t enough, so a free demo session comes before a paid booking" loading="lazy"></figure>
+              <dl>
+                <div><dt>Problem</dt><dd>Parents may hesitate to commit immediately. Choosing a tutor involves trust. Only by watching a demo video may not answer these questions:
+                  <ul><li>How tutor is going to adapt the learning style of students?</li><li>How tutor handles real time interaction?</li><li>And how a tutor is going to handle mistakes?</li></ul>
+                  Watching a demo video may convince users to book a demo session and give it a try before booking. However, demo video alone may not provide enough confidence for users to move forward with booking.</dd></div>
+                <div><dt>Decision</dt><dd>Instead of direct booking, users can schedule a demo session. Booking a demo session allows users to understand the real time interaction of the tutor.</dd></div>
+              </dl>
+            </article>
+            <article class="decision">
+              <span class="num">Decision Story #3</span>
+              <h3>Why I Delayed Account Creation Until Mid-Journey</h3>
+              <dl>
+                <div><dt>Challenge</dt><dd>Users had to create an account before searching for tutors, and creating an account feels like a big commitment. At this stage users are still exploring. They may not yet trust the platform or know whether suitable tutors exist. Asking for registration immediately creates friction.</dd></div>
+                <div><dt>Insight</dt><dd>Users are more willing to register after experiencing the value of the product. Many modern products delay signup until users have experienced value.</dd></div>
+                <figure class="cs-fig"><img src="img/mytutor-ds-3.jpg" alt="Tapping Book FREE Demo on a tutor card leads to Create Account: account creation appears only when users want to continue booking a demo session" loading="lazy"></figure>
+                <div><dt>Decision</dt><dd>Instead of forcing users to register:
+                  <div class="flow" style="margin-top:8px"><span>Users describe their needs to AI</span><i>→</i><span>AI recommends tutors</span><i>→</i><span>User reviews matches</span><i>→</i><span>Account creation only to continue booking</span></div></dd></div>
+              </dl>
+            </article>
+            <article class="decision">
+              <span class="num">Decision Story #4</span>
+              <h3>Why AI Generates UI Components During the Conversation</h3>
+              <figure class="cs-fig"><img src="img/mytutor-ds-4.jpg" alt="Typing every answer feels slow, so the AI shows chips, a budget slider and tutor cards in the conversation" loading="lazy"></figure>
+              <dl>
+                <div><dt>Hypothesis</dt><dd>Collecting information entirely through text can become slow. Users may prefer selecting options rather than typing.</dd></div>
+                <div><dt>Decision</dt><dd>The AI dynamically presents interaction patterns based on context. This gives more flexibility to the users during their conversations.</dd></div>
+              </dl>
+            </article>
+          </div>
+        </div>
+
+        <div class="st">
+          <h4 class="kicker">Design Evaluation</h4>
+          <p>To evaluate the redesign, I conducted an informal usability review by asking one of my family member to complete the booking flow independently while I observed. She was able to navigate the flow without assistance, but pointed out that the tutor cards didn’t feel clickable. I addressed this by improving their visual affordance to better communicate interactivity.</p>
+          <figure class="cs-fig"><img src="img/mytutor-ds-5.jpg" alt="Before: tutor cards with no visible action, so users didn’t realise they were clickable. After: a clear Book Demo button and a Book FREE Demo Session badge" loading="lazy"></figure>
+          <p>To further refine the design, I used Claude to run a heuristic evaluation based on Jakob Nielsen’s 10 usability principles. While AI can’t replace feedback from real users or capture how people actually feel and behave, it was a helpful way to spot usability issues, check for consistency, and validate design decisions before finalizing the design.</p>
+        </div>
+
+        <div class="st">
+          <h4 class="kicker">Final Experience</h4>
+          <p>The redesign transforms the booking journey into a more guided and low-effort experience. Instead of asking users to complete a long form upfront, information is collected progressively through a conversational flow. Users can explore tutors with greater confidence, compare relevant details, and book a free demo with a clearer understanding of what to expect at each step.</p>
+          <a class="cs-video" href="https://youtube.com/shorts/BaT3d_c_iT8" target="_blank" rel="noopener" aria-label="Watch the final My Tutor prototype on YouTube">
+            <span class="cs-video-phone"><span class="cs-video-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg></span></span>
+            <span class="cs-video-text"><small>Prototype walkthrough · YouTube Short</small><b>Watch the final experience</b><span>See the full conversational booking flow in action ↗</span></span>
+          </a>
+        </div>
+
+        <div class="st">
+          <h4 class="kicker">What I Learned From This Project</h4>
+          <p>Designing My Tutor app shifted my perspective from creating interfaces to designing decisions.</p>
+          <p>This project reinforced several important lessons:</p>
+          <div class="lessons">
+            <div><b>Value should come before commitment.</b>Delaying account creation until users had explored tutor recommendations helped create a lower-friction onboarding experience.</div>
+            <div><b>Progressive disclosure reduces cognitive effort.</b>Breaking a complex information-gathering process into smaller conversational steps made the experience feel more approachable than presenting a long form.</div>
+            <div><b>AI should simplify tasks, not complicate them.</b>Instead of using AI as a novelty, I focused on using it to ask relevant questions, adapt the interface, summarize user needs, and explain recommendations.</div>
+            <div><b>Trust is a key part of conversion.</b>Features like tutor recommendations and demo sessions were designed to help users feel confident before making a booking decision.</div>
+          </div>
+          <p class="callout">Most importantly, I learned to think beyond visual design. Every design decision should support both the user’s goal and the product’s goal. In My Tutor app, that meant balancing usability, trust, and conversion to create an experience that helps users discover the right tutor with confidence.</p>
+        </div>
+      </div>` },
+    { id: 'internshala', title: 'Internshala', cat: 'Career & Hiring', year: '2026', cover: 'ix',
+      csTitle: 'Reducing User Uncertainty After AI Interview Submission',
+      blurb: 'A concept case study on why candidates feel unsure after finishing Internshala’s AI interview, and what would fix it.',
+      tags: ['UX Research', 'Problem Solving', 'Concept'],
+      meta: [['Type', 'Concept case study'], ['Duration', '21 — 23 July 2026'], ['Focus', 'Status visibility & confirmation']],
+      link: 'https://www.figma.com/deck/YNMcX3ZiUnwQlvGip9V2sP/Reducing-User-Uncertainty-After-AI-Interview-Submission?node-id=11-2025&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1',
+      linkLabel: 'View the Figma deck ↗',
+      story: `
+      <div class="story ix">
+        <div class="st">
+          <h4 class="kicker">Context</h4>
+          <div class="ix-two">
+            <div class="ix-copy">
+              <p>After applying for an internship on Internshala, I was required to complete an AI interview. I completed it and expected the application status to show it had been submitted.</p>
+              <p>Instead, when I returned to the company chat, <b>nothing had changed</b>. The message still told me to “Attend the AI Interview,” and the Start Interview button was still active, as though I had never completed it.</p>
+              <p>With no confirmation or status update, I became unsure whether my interview had been submitted at all.</p>
+            </div>
+            <figure class="ix-mock ix-chat" aria-label="What the company chat still showed after the interview">
+              <div class="ix-chat-head"><span class="ix-dot"></span><b>Company chat</b></div>
+              <div class="ix-bubble">Please attend the AI Interview to continue your application.</div>
+              <span class="ix-fakebtn">Start Interview</span>
+              <figcaption>Still showing, even after the interview was done</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="st">
+          <h4 class="kicker">The problem</h4>
+          <div class="ix-grid2">
+            <div class="ix-card ix-good"><h5>Expected experience</h5><ul class="ix-list">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Complete interview</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Submission confirmed</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Application status updated</li></ul></div>
+            <div class="ix-card ix-bad"><h5>Actual experience</h5><ul class="ix-list">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>No confirmation or processing status</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>Status still showed “Attend AI Interview”</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>Start Interview button remained active</li></ul></div>
+          </div>
+          <div class="ix-card ix-info"><h5>Impact</h5>
+            <div class="ix-impact"><span>🔁 Retook the interview unnecessarily</span><span>✉️ Contacted support for clarification</span><span>😟 Felt unsure about my application</span></div>
+          </div>
+        </div>
+
+        <div class="st">
+          <h4 class="kicker">User thoughts</h4>
+          <p>What was going through my mind?</p>
+          <div class="ix-thoughts">
+            <span>☁️ Did my interview upload correctly?</span>
+            <span>⏳ Is it still processing?</span>
+            <span>❓ Did something go wrong?</span>
+            <span class="ix-face" aria-hidden="true">🤔</span>
+            <span>🔁 Should I take the interview again?</span>
+            <span>⚠️ Will my application be rejected?</span>
+            <span>🎧 Who can I contact to confirm this?</span>
+          </div>
+        </div>
+
+        <div class="st">
+          <h4 class="kicker">UX analysis</h4>
+          <p>Key experience gaps, based on UX principles.</p>
+          <div class="ix-grid4">
+            <div class="ix-card ix-violet"><i class="ix-ic">👁️</i><h5>No visibility of system status</h5><p>After submission, nothing showed what the system was doing.</p></div>
+            <div class="ix-card ix-good"><i class="ix-ic">✅</i><h5>Lack of confirmation</h5><p>Without confirmation, it’s hard for users to trust that their action worked.</p></div>
+            <div class="ix-card ix-amber"><i class="ix-ic">❔</i><h5>No clear next step</h5><p>Users don’t know what to expect or what they should do next.</p></div>
+            <div class="ix-card ix-bad"><i class="ix-ic">🧠</i><h5>Increased cognitive load</h5><p>Users spend extra time thinking, guessing and acting unnecessarily.</p></div>
+          </div>
+        </div>
+
+        <div class="st">
+          <h4 class="kicker">Design opportunities</h4>
+          <p>Mapping problems to opportunities.</p>
+          <div class="ix-grid2">
+            <div class="ix-card ix-violet"><h5>Improve transparency</h5><p>Help users understand the current state of their submission.</p></div>
+            <div class="ix-card ix-info"><h5>Build trust</h5><p>Reassure users that important actions have been received.</p></div>
+            <div class="ix-card ix-good"><h5>Support better decisions</h5><p>Guide users on when to wait, retry, or ask for help.</p></div>
+            <div class="ix-card ix-amber"><h5>Reduce unnecessary effort</h5><p>Prevent duplicate actions caused by uncertainty.</p></div>
+          </div>
+        </div>
+
+        <div class="st">
+          <h4 class="kicker">Possible solutions</h4>
+          <p>Conceptual solutions to reduce anxiety and bring clarity and confidence.</p>
+
+          <div class="ix-sol">
+            <div class="ix-copy">
+              <span class="ix-num">01</span><h5>Submission confirmation</h5>
+              <p>Immediately reassures users that their interview has been received.</p>
+              <h6>Expected impact</h6>
+              <ul class="ix-list ix-tight"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Reduces doubt and anxiety</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Prevents repeated interviews</li></ul>
+            </div>
+            <figure class="ix-mock ix-confirm" aria-label="Concept: submission confirmation">
+              <span class="ix-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+              <b>Interview submitted successfully!</b>
+              <span>Thank you, Sneha. Your interview has been received.</span>
+              <small>🕒 Submitted on 23 July 2026, 10:45 AM</small>
+            </figure>
+          </div>
+
+          <div class="ix-sol">
+            <div class="ix-copy">
+              <span class="ix-num">02</span><h5>Processing visibility</h5>
+              <p>Keep users informed with a status timeline that shows what happens after submission.</p>
+              <h6>Expected impact</h6>
+              <ul class="ix-list ix-tight"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Increases transparency and trust</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Users know the current stage of their interview</li></ul>
+            </div>
+            <figure class="ix-mock" aria-label="Concept: interview status timeline">
+              <b class="ix-mock-title">Interview status</b>
+              <ol class="ix-timeline">
+                <li class="ix-done"><b>Submitted</b><span>23 July 2026, 10:45 AM</span></li>
+                <li class="ix-now"><b>Processing <em>In progress</em></b><span>Our AI is reviewing your response.</span></li>
+                <li><b>Shared with recruiter</b><span>Will be updated soon</span></li>
+              </ol>
+            </figure>
+          </div>
+
+          <div class="ix-sol">
+            <div class="ix-copy">
+              <span class="ix-num">03</span><h5>Clear next steps</h5>
+              <p>Tell users what to expect and what they should do next.</p>
+              <h6>Expected impact</h6>
+              <ul class="ix-list ix-tight"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Removes doubt about whether to wait or act</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Reduces unnecessary support requests</li></ul>
+            </div>
+            <figure class="ix-mock" aria-label="Concept: what happens next">
+              <b class="ix-mock-title">What happens next?</b>
+              <ul class="ix-next"><li>We’ll review your interview.</li><li>You’ll be notified when there’s an update.</li><li>You can close this page and continue your application.</li></ul>
+              <span class="ix-note">ⓘ This usually takes up to 24 hours.</span>
+            </figure>
+          </div>
+        </div>
+
+        <div class="st">
+          <h4 class="kicker">Reflection</h4>
+          <blockquote class="ix-quote">This experience reminded me that users don’t just need systems that work — they need systems that <em>communicate</em>.<br><br>Clear feedback in <em>critical moments</em> isn’t a nice-to-have. It’s essential for <em>building trust</em>.</blockquote>
+        </div>
+      </div>` }
+  ];
+  const skills = {
+    Design: [['Product Design', 'core'], ['UI Design', 'core'], ['UX Design', 'core'], ['Design Thinking'], ['Wireframing'], ['Prototyping'], ['User Flows'], ['Interaction Design'], ['Mobile Design'], ['Responsive Design'], ['Design Systems'], ['Typography'], ['Color'], ['Spacing'], ['Hierarchy'], ['Design Consistency Across Screens & Components']],
+    Research: [['Usability Testing'], ['UX Research'], ['Heuristic Evaluation']],
+    Tools: [['Figma', 'daily'], ['FigJam'], ['Miro'], ['Notion'], ['Claude'], ['ChatGPT'], ['Gemini']]
+  };
+  const xp = [
+    { role: 'UI/UX Design Intern', org: 'OhhIdeaX LLP · Remote', when: 'Sept 2026', points: ['Delivered 3 design projects in 1 month using Figma, Claude, ChatGPT and Gemini', 'Designed sign-up visuals that showed first-time users the value of an AI platform', 'Designed the settings page through 3–4 iterations so users could find options faster', 'Iterated on 3–4 versions each of a college website’s homepage and admissions page, adding an “Admissions Open” tag and an “Apply Now” CTA in the hero'] },
+  ];
+
+  // ---------- toast ----------
+  let toastT;
+  const toast = (msg) => { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2200); };
+
+  // ---------- theme ----------
+  const root = document.documentElement;
+  try { const saved = localStorage.getItem('pf-theme'); if (saved) root.dataset.theme = saved; } catch (e) {}
+  $('#themeBtn').addEventListener('click', () => {
+    const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme = dark ? 'light' : 'dark';
+    try { localStorage.setItem('pf-theme', root.dataset.theme); } catch (e) {}
+    toast(dark ? 'Light theme' : 'Dark theme');
+  });
+
+  // ---------- header + mobile menu ----------
+  const header = $('header.top');
+  addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 8), { passive: true });
+  const menuBtn = $('#menuBtn'), menu = $('#mobileMenu');
+  menuBtn.addEventListener('click', () => { const open = menu.hidden; menu.hidden = !open; menuBtn.setAttribute('aria-expanded', open); });
+  $$('#mobileMenu a').forEach(a => a.addEventListener('click', () => { menu.hidden = true; menuBtn.setAttribute('aria-expanded', false); }));
+
+  // active nav
+  const links = $$('[data-link]');
+  const spy = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) links.forEach(l => l.classList.toggle('active', l.dataset.link === e.target.id));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  ['work', 'about', 'experience', 'contact'].forEach(id => spy.observe(document.getElementById(id)));
+
+  // ---------- hero rotator ----------
+  const words = ['products', 'interfaces'];
+  const rot = $('#rotator');
+  if (!reduce) {
+    let wi = 0, ci = words[0].length, del = true;
+    const tick = () => {
+      const w = words[wi];
+      if (del) { ci--; if (ci === 0) { del = false; wi = (wi + 1) % words.length; } }
+      else { ci++; if (ci === words[wi].length) { del = true; rot.textContent = words[wi]; return setTimeout(tick, 1800); } }
+      rot.textContent = words[wi].slice(0, ci) || '​';
+      setTimeout(tick, del ? 45 : 85);
+    };
+    setTimeout(tick, 2000);
+  }
+
+
+  // ---------- projects ----------
+  const grid = $('#grid');
+  const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  const coverArt = (p) => {
+    let inner = '<div class="ui"></div>';
+    if (p.cover === 'mt') inner = '<div class="tn"><span class="tn-label">8-field form <em>→</em> one conversation</span><div class="tn-row"><div class="tn-card tn-before"><span class="tn-tag bad">Before</span><b>Create profile</b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span class="tn-count">8 fields up front</span></div><span class="tn-arrow">→</span><div class="tn-card tn-after"><span class="tn-tag good">After</span><span class="tn-bot">Who needs a tutor today?</span><span class="tn-chips"><u>Myself</u><u class="on">My child</u></span><span class="tn-bot">What are they struggling with?</span><span class="tn-chips"><u class="on">Maths</u><u>Science</u></span><span class="tn-cta">Book FREE demo</span></div></div></div>';
+    if (p.cover === 'ix') inner = '<div class="tn"><span class="tn-label">No status <em>→</em> clear status</span><div class="tn-row"><div class="tn-card tn-before"><span class="tn-tag bad">Before</span><span class="tn-bot">Please attend the AI Interview</span><span class="tn-btn">Start Interview</span><span class="tn-q">?</span></div><span class="tn-arrow">→</span><div class="tn-card tn-after"><span class="tn-tag good">After</span><span class="tn-ok">✓ Interview submitted</span><ol class="tn-steps"><li class="d">Submitted</li><li class="n">Processing</li><li>Shared with recruiter</li></ol></div></div></div>';
+    if (p.cover === 'c7') inner = '<div class="ui"><i></i><i></i><i></i><i>Book a free demo</i><b class="av"></b></div>';
+    if (p.cover === 'c8') inner = '<div class="ui"><span class="done">✓</span><i></i><i></i><b>What happens next?</b></div>';
+    if (p.cover === 'c5') inner = '<div class="ui">$ tidy tokens.json\n✓ 214 tokens scanned\n✓ 38 duplicates merged\n✓ names normalised\n→ tokens.clean.json</div>';
+    if (p.cover === 'c6') inner = '<div class="ui">' + [40, 65, 52, 88].map(h => `<i style="height:${h}%"></i>`).join('') + '</div>';
+    return `<div class="cover"><span class="pill">${p.cat.toUpperCase()} · ${p.year}</span><div class="cover-art ${p.cover}">${inner}</div></div>`;
+  };
+  grid.innerHTML = projects.map((p, i) => `
+    <button class="card${p.featured ? ' featured' : ''}" data-cat="${p.cat}" data-i="${i}" aria-label="Open case study: ${p.title}">
+      ${coverArt(p)}
+      <div class="card-body">
+        <div class="card-row"><h3>${p.title}</h3><span class="arrow">${arrow}</span></div>
+        <p>${p.blurb}</p>
+        <div class="tags">${p.tags.map(t => `<span>${t}</span>`).join('')}</div>
+      </div>
+    </button>`).join('');
+
+  const cats = ['All', ...new Set(projects.map(p => p.cat))];
+  const filters = $('#filters');
+  filters.innerHTML = cats.map(c => `<button aria-pressed="${c === 'All'}" data-f="${c}">${c} (${c === 'All' ? projects.length : projects.filter(p => p.cat === c).length})</button>`).join('');
+  filters.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    $$('button', filters).forEach(x => x.setAttribute('aria-pressed', x === b));
+    const f = b.dataset.f;
+    $$('.card', grid).forEach(c => {
+      const show = f === 'All' || c.dataset.cat === f;
+      c.classList.toggle('hide', !show);
+      c.classList.toggle('featured', !!(show && f === 'All' && projects[c.dataset.i].featured));
+    });
+  });
+
+  // ---------- case study sheet ----------
+  const sheet = $('#sheet'), scrim = $('#scrim'), body = $('#sheetBody');
+  let current = 0, lastFocus;
+  const renderCS = (i) => {
+    current = i; const p = projects[i];
+    $('#csCount').textContent = `Case study ${i + 1} / ${projects.length}`;
+    body.innerHTML = `
+      ${coverArt(p)}
+      <div><div class="eyebrow">${p.csTitle ? p.title + ' · ' : ''}${p.cat} · ${p.year}</div><h2 id="csTitle" style="margin-top:8px">${p.csTitle || p.title}</h2>
+      <p style="color:var(--muted);font-size:1.1rem;margin:10px 0 0">${p.blurb}</p></div>
+      <dl class="meta-grid">${(p.meta || [['Role', p.role], ['Year', p.year], ['Stack', p.tags.join(', ')]]).map(m => `<div><dt>${m[0]}</dt><dd>${m[1]}</dd></div>`).join('')}</dl>
+      ${p.story ? p.story + (p.link ? `<a class="btn" style="justify-self:start" href="${p.link}" target="_blank" rel="noopener">${p.linkLabel || 'Read it on Medium ↗'}</a>` : '') : `
+      <div class="cs-block"><h4>The problem</h4><p>${p.problem}</p></div>
+      <div class="cs-block"><h4>Process</h4><p>${p.process}</p></div>
+      <div class="cs-block"><h4>Results</h4><div class="results">${p.results.map(r => `<div><b>${r[0]}</b><span>${r[1]}</span></div>`).join('')}</div></div>`}
+      <div class="sheet-nav">
+        <button class="btn" data-go="-1">← ${projects[(i - 1 + projects.length) % projects.length].title}</button>
+        <button class="btn primary" data-go="1">${projects[(i + 1) % projects.length].title} →</button>
+      </div>`;
+    sheet.scrollTop = 0;
+  };
+  const openCS = (i) => {
+    lastFocus = document.activeElement; renderCS(i);
+    sheet.hidden = scrim.hidden = false; document.body.style.overflow = 'hidden';
+    requestAnimationFrame(() => { sheet.classList.add('show'); scrim.classList.add('show'); $('#closeSheet').focus(); });
+  };
+  const closeCS = () => {
+    sheet.classList.remove('show'); scrim.classList.remove('show'); document.body.style.overflow = '';
+    setTimeout(() => { sheet.hidden = scrim.hidden = true; }, reduce ? 0 : 350);
+    lastFocus && lastFocus.focus();
+  };
+  grid.addEventListener('click', e => { const c = e.target.closest('.card'); if (c) openCS(+c.dataset.i); });
+  body.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) renderCS((current + +b.dataset.go + projects.length) % projects.length); });
+  $('#closeSheet').addEventListener('click', closeCS);
+  scrim.addEventListener('click', closeCS);
+  addEventListener('keydown', e => {
+    if (sheet.hidden) return;
+    if (e.key === 'Escape') closeCS();
+    if (e.key === 'ArrowRight') renderCS((current + 1) % projects.length);
+    if (e.key === 'ArrowLeft') renderCS((current - 1 + projects.length) % projects.length);
+  });
+
+  // ---------- skills tabs ----------
+  const tabs = $('#skillTabs'), list = $('#skillList');
+  const showSkills = (k) => {
+    $$('button', tabs).forEach(b => b.setAttribute('aria-selected', b.dataset.k === k));
+    list.innerHTML = skills[k].map(([n, tag], i) => `<span class="skill" style="animation-delay:${i * 30}ms">${n}${tag ? `<small>${tag}</small>` : ''}</span>`).join('');
+  };
+  tabs.innerHTML = Object.keys(skills).map(k => `<button role="tab" data-k="${k}">${k}</button>`).join('');
+  tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) showSkills(b.dataset.k); });
+  showSkills('Design');
+
+  // ---------- experience accordion ----------
+  $('#xp').innerHTML = xp.map((x, i) => `
+    <li class="${i === 0 ? 'open' : ''}">
+      <button aria-expanded="${i === 0}">
+        <span class="role">${x.role}${x.now ? '<span class="now">NOW</span>' : ''}</span>
+        <span class="when">${x.when}</span>
+        <span class="org">${x.org}</span>
+        <span class="plus" aria-hidden="true">+</span>
+      </button>
+      <div class="detail"><div><ul>${x.points.map(p => `<li>${p}</li>`).join('')}</ul></div></div>
+    </li>`).join('');
+  $('#xp').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const li = b.parentElement, open = !li.classList.contains('open');
+    li.classList.toggle('open', open); b.setAttribute('aria-expanded', open);
+  });
+
+  // ---------- stats count-up ----------
+  const counters = $$('[data-count]');
+  counters.forEach(c => c.textContent = c.dataset.count + (c.dataset.suffix || ''));
+  if (!reduce) {
+    const co = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return; co.unobserve(e.target);
+      const el = e.target, end = +el.dataset.count, suf = el.dataset.suffix || '', t0 = performance.now();
+      const step = (t) => { const k = Math.min(1, (t - t0) / 900); el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))) + suf; if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    }), { threshold: .6 });
+    counters.forEach(c => co.observe(c));
+  }
+
+  // ---------- reveal (content stays visible; only a small slide) ----------
+  if (!reduce) {
+    const ro = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.remove('pre'); ro.unobserve(e.target); } }), { threshold: .1 });
+    $$('.reveal').forEach(el => { if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('pre'); ro.observe(el); } });
+  }
+
+  // ---------- copy email ----------
+  $('#copyBtn').addEventListener('click', () => {
+    const txt = $('#email').textContent;
+    const fallback = () => { const r = document.createRange(); r.selectNodeContents($('#email')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); toast('Selected. Press ⌘C / Ctrl+C to copy'); };
+    try { navigator.clipboard.writeText(txt).then(() => { toast('Email copied'); $('#copyBtn').textContent = 'Copied ✓'; setTimeout(() => $('#copyBtn').textContent = 'Copy', 1800); }, fallback); }
+    catch (e) { fallback(); }
+  });
+
+  // ---------- contact form ----------
+  const form = $('#msgForm');
+  const setErr = (id, msg) => { const f = $('#' + id).closest('.field'); f.classList.toggle('err', !!msg); $('.msg-err', f).textContent = msg || ''; return !msg; };
+  const validate = () => {
+    const n = $('#f-name').value.trim(), em = $('#f-email').value.trim(), m = $('#f-msg').value.trim();
+    const a = setErr('f-name', n ? '' : 'Add your name so I know who to reply to.');
+    const b = setErr('f-email', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em) ? '' : 'Enter an email like you@example.com.');
+    const c = setErr('f-msg', m.length >= 10 ? '' : 'A sentence or two about the project, please (10+ characters).');
+    return a && b && c;
+  };
+  form.addEventListener('input', e => { if (e.target.closest('.field.err')) validate(); });
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!validate()) { $('.field.err input, .field.err textarea', form)?.focus(); return; }
+    const name = $('#f-name').value.trim().split(' ')[0];
+    $('#formWrap').innerHTML = `<div class="sent"><div class="tick">✓</div><h3>Thanks, ${name.replace(/[<>&"]/g, '')}!</h3>
+      <p style="margin:0;opacity:.75">This is a prototype, so nothing was actually sent. In the live site this would go to your inbox.</p>
+      <button class="btn" id="again" style="margin-top:8px">Write another</button></div>`;
+    $('#again').addEventListener('click', () => location.reload());
+  });
+
+  // ---------- resume download ----------
+  // Inside the claude.ai viewer, plain download links are blocked, so save through the
+  // viewer's downloads capability. Anywhere else (normal hosting, local file) the link works as is.
+  const cvBtn = $('#cvBtn'), cvName = 'Sneha Mudhiraj - UI_UX Designer.pdf', cvUrl = cvBtn.getAttribute('href');
+  const cvModal = $('#cvModal'), cvDl = $('#cvDownload');
+  let cvBlob = null, cvLast = null;
+  const getCvBlob = async () => cvBlob || (cvBlob = await (await fetch(cvUrl)).blob());
+  const openCv = () => { cvLast = document.activeElement; cvModal.hidden = false; document.body.style.overflow = 'hidden'; requestAnimationFrame(() => cvModal.classList.add('show')); $('#cvClose').focus(); getCvBlob().catch(() => {}); };
+  const closeCv = () => { cvModal.classList.remove('show'); document.body.style.overflow = ''; setTimeout(() => { cvModal.hidden = true; }, reduce ? 0 : 250); cvLast && cvLast.focus(); };
+  cvBtn.addEventListener('click', (e) => { e.preventDefault(); openCv(); });
+  $('#cvClose').addEventListener('click', closeCv);
+  cvModal.addEventListener('click', (e) => { if (e.target === cvModal) closeCv(); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !cvModal.hidden) closeCv(); });
+  cvDl.addEventListener('click', async () => {
+    let dl = null;
+    try { dl = window.claude && window.claude.use ? await window.claude.use('downloads') : null; } catch (e) { dl = null; }
+    if (!dl) {
+      // Outside the claude.ai viewer (local file or normal hosting): a plain download link works.
+      const a = document.createElement('a'); a.href = cvUrl; a.download = cvName; document.body.appendChild(a); a.click(); a.remove();
+      return;
+    }
+    try {
+      await dl.save({ filename: cvName, data: await getCvBlob() });
+      toast('Resume downloaded');
+    } catch (err) {
+      const c = err && err.code;
+      if (c === 'declined') return;
+      if (c === 'rate_limited') { toast('A download is already waiting for you to confirm'); return; }
+      if (c === 'host_unavailable') { toast('Open this page in a browser on a computer to download the resume'); return; }
+      toast("The resume couldn't be downloaded here. Please try again.");
+    }
+  });
+
+  $('#toTop').addEventListener('click', () => scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }));
+})();
+</script>
+</body>
+</html>
