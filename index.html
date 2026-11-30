@@ -230,9 +230,11 @@ form.msg { display: grid; gap: 14px; min-width: 0; }
 .sent { display: grid; place-items: center; text-align: center; gap: 10px; padding: 32px; border-radius: 20px; border: 1px dashed color-mix(in srgb, var(--bg) 25%, var(--ink)); }
 .sent .tick { width: 56px; height: 56px; border-radius: 50%; background: var(--good); color: var(--ink); display: grid; place-items: center; font-size: 1.6rem; }
 
-footer.foot { padding-block: 40px; display: flex; justify-content: flex-end; }
-footer.foot button { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); border: 1px solid var(--line); color: var(--ink); transition: background .2s, color .2s, border-color .2s, transform .2s; }
-footer.foot button:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink, #fff); transform: translateY(-3px); }
+footer.foot { padding-block: 40px; }
+footer.foot button { position: fixed; z-index: 60; right: calc(24px + env(safe-area-inset-right, 0px)); bottom: calc(24px + env(safe-area-inset-bottom, 0px)); width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); border: 1px solid var(--line); color: var(--ink); box-shadow: 0 12px 30px -10px rgb(28 16 56 / .55); opacity: 0; visibility: hidden; transform: translateY(16px); transition: opacity .25s, transform .25s, visibility .25s, background .2s, color .2s, border-color .2s; }
+footer.foot button.show { opacity: 1; visibility: visible; transform: none; }
+footer.foot button.show:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink, #fff); transform: translateY(-3px); }
+@media (max-width: 600px) { footer.foot button { right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 46px; height: 46px; } }
 footer.foot button svg { width: 20px; height: 20px; }
 
 /* case study sheet */
@@ -1142,7 +1144,12 @@ footer.foot button svg { width: 20px; height: 20px; }
     }
   });
 
-  $('#toTop').addEventListener('click', () => scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }));
+  const toTop = $('#toTop'), aboutSec = document.getElementById('about');
+  const syncTop = () => toTop.classList.toggle('show', scrollY + innerHeight * 0.5 >= aboutSec.offsetTop);
+  addEventListener('scroll', syncTop, { passive: true });
+  addEventListener('resize', syncTop);
+  syncTop();
+  toTop.addEventListener('click', () => scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }));
 })();
 </script>
 </body>
