@@ -555,7 +555,7 @@ footer.foot button svg { width: 20px; height: 20px; }
         <p>I recently finished my B.Com in Computer Applications and took part in UX workshops on product thinking and design systems. Outside design, I've won a bronze medal at a national-level Taekwondo tournament.</p>
         <div class="stats">
           <div class="stat"><b data-count="3">0</b><span>projects in my first internship month</span></div>
-          <div class="stat"><b data-count="2">0</b><span>in-depth case studies</span></div>
+          <div class="stat"><b data-count="1">0</b><span>in-depth case study</span></div>
           <div class="stat"><b data-count="1">0</b><span>design internship</span></div>
         </div>
       </div>
@@ -620,7 +620,7 @@ footer.foot button svg { width: 20px; height: 20px; }
 
   // ---------- sample content (replace with your own) ----------
   const projects = [
-    { id: 'mytutor', title: 'My Tutor', cat: 'EdTech', year: '2026', cover: 'mt', featured: true,
+    { id: 'mytutor', title: 'My Tutor', group: 'UX Design', cat: 'EdTech', year: '2026', cover: 'mt', featured: true,
       csTitle: 'What Happened When I Replaced an 8-Field Form with a Conversation',
       blurb: 'A redesign of “My Tutor” app that reduced friction by rethinking when and how users share information.',
       tags: ['UX Research', 'Interaction Design', 'Product Thinking'],
@@ -753,7 +753,7 @@ footer.foot button svg { width: 20px; height: 20px; }
           <p class="callout">Most importantly, I learned to think beyond visual design. Every design decision should support both the user’s goal and the product’s goal. In My Tutor app, that meant balancing usability, trust, and conversion to create an experience that helps users discover the right tutor with confidence.</p>
         </div>
       </div>` },
-    { id: 'internshala', title: 'Internshala', cat: 'Career & Hiring', year: '2026', cover: 'ix',
+    { id: 'internshala', title: 'Internshala', group: 'Design Critique', cat: 'Career & Hiring', year: '2026', cover: 'ix',
       csTitle: 'Reducing User Uncertainty After AI Interview Submission',
       blurb: 'A concept case study on why candidates feel unsure after finishing Internshala’s AI interview, and what would fix it.',
       tags: ['UX Research', 'Problem Solving', 'Concept'],
@@ -885,7 +885,7 @@ footer.foot button svg { width: 20px; height: 20px; }
         </div>
       </div>` },
     // coming soon: remove `soon: true` and add year, tags, meta and story when the case study is ready
-    { id: 'phonepe', title: 'PhonePe: Failed Payments', cat: 'Fintech', cover: 'pp', soon: true,
+    { id: 'phonepe', title: 'PhonePe: Failed Payments', group: 'UX Design', cat: 'Fintech', cover: 'pp', soon: true,
       blurb: 'A UX case study on failed payments in PhonePe.', tags: [] }
   ];
   const studies = projects.filter(p => !p.soon); // projects that can be opened
@@ -957,7 +957,7 @@ footer.foot button svg { width: 20px; height: 20px; }
     return `<div class="cover"><span class="pill">${p.cat.toUpperCase()}${p.year ? ' · ' + p.year : ''}</span><div class="cover-art ${p.cover}">${inner}</div></div>`;
   };
   grid.innerHTML = projects.map((p, i) => `
-    <button class="card${p.featured ? ' featured' : ''}${p.soon ? ' soon wide' : ''}" data-cat="${p.cat}" data-i="${i}" ${p.soon ? `disabled aria-label="${p.title}, coming soon"` : `aria-label="Open case study: ${p.title}"`}>
+    <button class="card${p.featured ? ' featured' : ''}${p.soon ? ' soon wide' : ''}" data-cat="${p.group}" data-i="${i}" ${p.soon ? `disabled aria-label="${p.title}, coming soon"` : `aria-label="Open case study: ${p.title}"`}>
       ${coverArt(p)}
       <div class="card-body">
         <div class="card-row"><h3>${p.title}</h3>${p.soon ? '<span class="soon-badge">Coming soon</span>' : `<span class="arrow">${arrow}</span>`}</div>
@@ -966,7 +966,7 @@ footer.foot button svg { width: 20px; height: 20px; }
       </div>
     </button>`).join('');
 
-  const cats = ['All', ...new Set(projects.map(p => p.cat))];
+  const cats = ['All', ...new Set(projects.map(p => p.group))];
   const filters = $('#filters');
   filters.innerHTML = cats.map(c => `<button aria-pressed="${c === 'All'}" data-f="${c}">${c}</button>`).join('');
   filters.addEventListener('click', e => {
