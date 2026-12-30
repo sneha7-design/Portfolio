@@ -151,6 +151,17 @@ header.top.scrolled { border-bottom-color: var(--line); }
 .card p { margin: 0; color: var(--muted); font-size: .95rem; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .tags span { font-family: var(--mono); font-size: .7rem; padding: 3px 8px; border-radius: 6px; background: var(--surface-2); color: var(--muted); }
+/* coming-soon project: visible but not clickable */
+.card.soon { cursor: not-allowed; color: inherit; border-style: dashed; }
+.card.soon:hover { transform: none; box-shadow: none; }
+.card.soon:hover .cover-art { transform: none; }
+.card.soon .cover { opacity: .6; filter: saturate(.55); }
+.soon-badge { flex: none; font-family: var(--mono); font-size: .7rem; padding: 5px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--ink); white-space: nowrap; }
+@media (min-width: 901px) {
+  .card.soon.wide { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 24px; padding: 10px 24px 10px 10px; }
+  .card.soon.wide .cover { width: 32%; flex: none; }
+  .card.soon.wide .card-body { flex: 1; }
+}
 .empty { grid-column: 1 / -1; text-align: center; padding: 48px; color: var(--muted); }
 
 /* covers */
@@ -288,7 +299,11 @@ footer.foot button svg { width: 20px; height: 20px; }
 .cv-scroll img { display: block; width: 100%; height: auto; border-radius: 6px; box-shadow: 0 10px 30px rgb(0 0 0 / .35); background: #fff; }
 .mt { background: linear-gradient(135deg, #3b1b9e, #8b5cf6 70%, #b79cff); }
 .ix { background: linear-gradient(135deg, #10162f, #2a1a6b 60%, #4b23b8); }
-.mt, .ix { container-type: size; --u: min(1cqw, 1.333cqh); }
+.pp { background: linear-gradient(135deg, #1c1038, #4b23b8 65%, #8b5cf6); }
+.pp-card { position: absolute; left: 50%; top: 55%; transform: translate(-50%, -50%); width: calc(56 * var(--u)); background: #fff; color: #1c1038; border-radius: calc(4 * var(--u)); padding: calc(6 * var(--u)) calc(4 * var(--u)); display: grid; justify-items: center; gap: calc(3 * var(--u)); font: 700 calc(5 * var(--u))/1.2 var(--body); }
+.pp-x { width: calc(12 * var(--u)); height: calc(12 * var(--u)); border-radius: 50%; background: #fdeaea; color: #d6343f; display: grid; place-items: center; font-size: calc(7 * var(--u)); }
+.pp-card i { display: block; width: 70%; height: calc(2.4 * var(--u)); border-radius: calc(2 * var(--u)); background: #ebe3fc; }
+.mt, .ix, .pp { container-type: size; --u: min(1cqw, 1.333cqh); }
 .tn { position: absolute; inset: 0; display: grid; grid-template-rows: auto 1fr; gap: calc(3.5 * var(--u)); padding: calc(11 * var(--u)) calc(6 * var(--u)) calc(6 * var(--u)); font-family: var(--body); }
 .tn-label { justify-self: center; font: 700 calc(4.4 * var(--u))/1.1 var(--display); color: #fff; letter-spacing: -.01em; white-space: nowrap; }
 .tn-label em { font-style: normal; color: #f2b33d; padding: 0 .2em; }
@@ -868,8 +883,12 @@ footer.foot button svg { width: 20px; height: 20px; }
           <h4 class="kicker">Reflection</h4>
           <blockquote class="ix-quote">This experience reminded me that users don’t just need systems that work — they need systems that <em>communicate</em>.<br><br>Clear feedback in <em>critical moments</em> isn’t a nice-to-have. It’s essential for <em>building trust</em>.</blockquote>
         </div>
-      </div>` }
+      </div>` },
+    // coming soon: remove `soon: true` and add year, tags, meta and story when the case study is ready
+    { id: 'phonepe', title: 'PhonePe: Failed Payments', cat: 'Fintech', cover: 'pp', soon: true,
+      blurb: 'A UX case study on failed payments in PhonePe.', tags: [] }
   ];
+  const studies = projects.filter(p => !p.soon); // projects that can be opened
   const skills = {
     Design: [['Product Design', 'core'], ['UI Design', 'core'], ['UX Design', 'core'], ['Design Thinking'], ['Wireframing'], ['Prototyping'], ['User Flows'], ['Interaction Design'], ['Mobile Design'], ['Responsive Design'], ['Design Systems'], ['Typography'], ['Color'], ['Spacing'], ['Hierarchy'], ['Design Consistency Across Screens & Components']],
     Research: [['Usability Testing'], ['UX Research'], ['Heuristic Evaluation']],
@@ -930,19 +949,20 @@ footer.foot button svg { width: 20px; height: 20px; }
     let inner = '<div class="ui"></div>';
     if (p.cover === 'mt') inner = '<div class="tn"><span class="tn-label">8-field form <em>→</em> one conversation</span><div class="tn-row"><div class="tn-card tn-before"><span class="tn-tag bad">Before</span><b>Create profile</b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span class="tn-count">8 fields up front</span></div><span class="tn-arrow">→</span><div class="tn-card tn-after"><span class="tn-tag good">After</span><span class="tn-bot">Who needs a tutor today?</span><span class="tn-chips"><u>Myself</u><u class="on">My child</u></span><span class="tn-bot">What are they struggling with?</span><span class="tn-chips"><u class="on">Maths</u><u>Science</u></span><span class="tn-cta">Book FREE demo</span></div></div></div>';
     if (p.cover === 'ix') inner = '<div class="tn"><span class="tn-label">No status <em>→</em> clear status</span><div class="tn-row"><div class="tn-card tn-before"><span class="tn-tag bad">Before</span><span class="tn-bot">Please attend the AI Interview</span><span class="tn-btn">Start Interview</span><span class="tn-q">?</span></div><span class="tn-arrow">→</span><div class="tn-card tn-after"><span class="tn-tag good">After</span><span class="tn-ok">✓ Interview submitted</span><ol class="tn-steps"><li class="d">Submitted</li><li class="n">Processing</li><li>Shared with recruiter</li></ol></div></div></div>';
+    if (p.cover === 'pp') inner = '<div class="pp-card"><span class="pp-x">✕</span>Payment failed<i></i></div>';
     if (p.cover === 'c7') inner = '<div class="ui"><i></i><i></i><i></i><i>Book a free demo</i><b class="av"></b></div>';
     if (p.cover === 'c8') inner = '<div class="ui"><span class="done">✓</span><i></i><i></i><b>What happens next?</b></div>';
     if (p.cover === 'c5') inner = '<div class="ui">$ tidy tokens.json\n✓ 214 tokens scanned\n✓ 38 duplicates merged\n✓ names normalised\n→ tokens.clean.json</div>';
     if (p.cover === 'c6') inner = '<div class="ui">' + [40, 65, 52, 88].map(h => `<i style="height:${h}%"></i>`).join('') + '</div>';
-    return `<div class="cover"><span class="pill">${p.cat.toUpperCase()} · ${p.year}</span><div class="cover-art ${p.cover}">${inner}</div></div>`;
+    return `<div class="cover"><span class="pill">${p.cat.toUpperCase()}${p.year ? ' · ' + p.year : ''}</span><div class="cover-art ${p.cover}">${inner}</div></div>`;
   };
   grid.innerHTML = projects.map((p, i) => `
-    <button class="card${p.featured ? ' featured' : ''}" data-cat="${p.cat}" data-i="${i}" aria-label="Open case study: ${p.title}">
+    <button class="card${p.featured ? ' featured' : ''}${p.soon ? ' soon wide' : ''}" data-cat="${p.cat}" data-i="${i}" ${p.soon ? `disabled aria-label="${p.title}, coming soon"` : `aria-label="Open case study: ${p.title}"`}>
       ${coverArt(p)}
       <div class="card-body">
-        <div class="card-row"><h3>${p.title}</h3><span class="arrow">${arrow}</span></div>
+        <div class="card-row"><h3>${p.title}</h3>${p.soon ? '<span class="soon-badge">Coming soon</span>' : `<span class="arrow">${arrow}</span>`}</div>
         <p>${p.blurb}</p>
-        <div class="tags">${p.tags.map(t => `<span>${t}</span>`).join('')}</div>
+        ${p.tags.length ? `<div class="tags">${p.tags.map(t => `<span>${t}</span>`).join('')}</div>` : ''}
       </div>
     </button>`).join('');
 
@@ -957,6 +977,7 @@ footer.foot button svg { width: 20px; height: 20px; }
       const show = f === 'All' || c.dataset.cat === f;
       c.classList.toggle('hide', !show);
       c.classList.toggle('featured', !!(show && f === 'All' && projects[c.dataset.i].featured));
+      c.classList.toggle('wide', !!(f === 'All' && projects[c.dataset.i].soon));
     });
   });
 
@@ -964,8 +985,8 @@ footer.foot button svg { width: 20px; height: 20px; }
   const sheet = $('#sheet'), scrim = $('#scrim'), body = $('#sheetBody');
   let current = 0, lastFocus;
   const renderCS = (i) => {
-    current = i; const p = projects[i];
-    $('#csCount').textContent = `Case study ${i + 1} / ${projects.length}`;
+    current = i; const p = studies[i];
+    $('#csCount').textContent = `Case study ${i + 1} / ${studies.length}`;
     body.innerHTML = `
       ${coverArt(p)}
       <div><div class="eyebrow">${p.csTitle ? p.title + ' · ' : ''}${p.cat} · ${p.year}</div><h2 id="csTitle" style="margin-top:8px">${p.csTitle || p.title}</h2>
@@ -976,8 +997,8 @@ footer.foot button svg { width: 20px; height: 20px; }
       <div class="cs-block"><h4>Process</h4><p>${p.process}</p></div>
       <div class="cs-block"><h4>Results</h4><div class="results">${p.results.map(r => `<div><b>${r[0]}</b><span>${r[1]}</span></div>`).join('')}</div></div>`}
       <div class="sheet-nav">
-        <button class="btn" data-go="-1">← ${projects[(i - 1 + projects.length) % projects.length].title}</button>
-        <button class="btn primary" data-go="1">${projects[(i + 1) % projects.length].title} →</button>
+        <button class="btn" data-go="-1">← ${studies[(i - 1 + studies.length) % studies.length].title}</button>
+        <button class="btn primary" data-go="1">${studies[(i + 1) % studies.length].title} →</button>
       </div>`;
     sheet.scrollTop = 0;
   };
@@ -991,15 +1012,15 @@ footer.foot button svg { width: 20px; height: 20px; }
     setTimeout(() => { sheet.hidden = scrim.hidden = true; }, reduce ? 0 : 350);
     lastFocus && lastFocus.focus();
   };
-  grid.addEventListener('click', e => { const c = e.target.closest('.card'); if (c) openCS(+c.dataset.i); });
-  body.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) renderCS((current + +b.dataset.go + projects.length) % projects.length); });
+  grid.addEventListener('click', e => { const c = e.target.closest('.card'); if (c && !c.disabled) openCS(studies.indexOf(projects[c.dataset.i])); });
+  body.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) renderCS((current + +b.dataset.go + studies.length) % studies.length); });
   $('#closeSheet').addEventListener('click', closeCS);
   scrim.addEventListener('click', closeCS);
   addEventListener('keydown', e => {
     if (sheet.hidden) return;
     if (e.key === 'Escape') closeCS();
-    if (e.key === 'ArrowRight') renderCS((current + 1) % projects.length);
-    if (e.key === 'ArrowLeft') renderCS((current - 1 + projects.length) % projects.length);
+    if (e.key === 'ArrowRight') renderCS((current + 1) % studies.length);
+    if (e.key === 'ArrowLeft') renderCS((current - 1 + studies.length) % studies.length);
   });
 
   // ---------- skills tabs ----------
