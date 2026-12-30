@@ -968,7 +968,7 @@ footer.foot button svg { width: 20px; height: 20px; }
 
   const cats = ['All', ...new Set(projects.map(p => p.cat))];
   const filters = $('#filters');
-  filters.innerHTML = cats.map(c => `<button aria-pressed="${c === 'All'}" data-f="${c}">${c} (${c === 'All' ? projects.length : projects.filter(p => p.cat === c).length})</button>`).join('');
+  filters.innerHTML = cats.map(c => `<button aria-pressed="${c === 'All'}" data-f="${c}">${c}</button>`).join('');
   filters.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     $$('button', filters).forEach(x => x.setAttribute('aria-pressed', x === b));
