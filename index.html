@@ -157,8 +157,8 @@ header.top.scrolled { border-bottom-color: var(--line); }
 .card.soon { cursor: not-allowed; color: inherit; border-style: dashed; }
 .card.soon:hover { transform: none; box-shadow: none; }
 .card.soon:hover .cover-art { transform: none; }
-.card.soon .cover-art { opacity: .6; filter: saturate(.55); }
-.soon-badge { position: absolute; top: 12px; right: 12px; z-index: 1; font-family: var(--mono); font-size: .68rem; letter-spacing: .05em; padding: 4px 9px; border-radius: 999px; background: #ffd166; color: #1c1038; white-space: nowrap; }
+.card.soon .cover-art { opacity: .6; filter: saturate(.55) blur(3px); }
+.soon-badge { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1; font-family: var(--mono); font-size: .85rem; font-weight: 500; letter-spacing: .05em; padding: 8px 16px; box-shadow: var(--shadow); border-radius: 999px; background: #ffd166; color: #1c1038; white-space: nowrap; }
 @media (min-width: 901px) {
   .card.soon.wide { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 24px; padding: 10px 24px 10px 10px; }
   .card.soon.wide .cover { width: 32%; flex: none; }
